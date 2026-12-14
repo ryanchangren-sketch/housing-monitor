@@ -62,7 +62,9 @@ function regionButton([city, district, label]) {
 }
 
 async function loadJSON(name) {
-  const res = await fetch('data/' + encodeURIComponent(name) + '.json', {cache: 'no-cache'});
+  const version = name === 'meta' ? '' : '?v=' + encodeURIComponent(meta.updated);
+  const res = await fetch('data/' + encodeURIComponent(name) + '.json' + version,
+    {cache: name === 'meta' ? 'no-store' : 'no-cache'});
   if (!res.ok) throw new Error(name + ' 資料讀取失敗');
   return res.json();
 }
