@@ -135,8 +135,9 @@ function showWarnings(city, district, current, month) {
   if (meta.coverage) warnings.push(meta.coverage);
   if (meta.partialFrom && month >= meta.partialFrom) {
     warnings.push('此月揭露尚未完整，件數及年增率仍會變動。');
-    if (month > meta.sources.at(-1).presale_end.slice(0, 7) && !['新成屋', '中古／其他成屋'].includes($('kind').value)) {
-      warnings.push('預售屋尚未公布，當月彙總僅含已揭露的成屋。');
+    const kind = $('kind').value;
+    if (month > meta.sources.at(-1).presale_end.slice(0, 7) && !['新成屋', '中古／其他成屋'].includes(kind)) {
+      warnings.push(kind === '預售屋' ? '本月預售屋資料尚未公布。' : '預售屋尚未公布，當月彙總僅含已揭露的成屋。');
     }
   }
   if (meta.unassigned?.[city] && district !== '全區') {
@@ -159,6 +160,9 @@ async function render() {
   const month = $('month').value;
   const kind = $('kind').value;
   $('dashboard').setAttribute('aria-busy', 'true');
+  const area = district === '全區' ? city : city + district;
+  $('warning').textContent = '正在讀取' + area + ' ' + month + ' 的成交資料…';
+  $('warning').hidden = false;
   $('error').hidden = true;
   Array.from($('shortcuts').children).forEach((button, i) => {
     const [region, area] = presets[i];

@@ -68,6 +68,7 @@ def fetch(url):
 def get_zip(key, url, refresh=False):
     path = CACHE / (key + ".zip")
     if refresh or not zipfile.is_zipfile(path):
+        print(f"下載官方壓縮檔 {key}", flush=True)
         blob = fetch(url)
         with zipfile.ZipFile(io.BytesIO(blob)) as archive:
             if archive.testzip() or "build_time.xml" not in archive.namelist():

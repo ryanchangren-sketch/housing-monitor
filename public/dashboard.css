@@ -79,7 +79,7 @@ select:hover { border-color: #4f6b8f; }
 .notice { padding: 11px 14px; margin: 0 0 16px; border-radius: 8px; background: #27231f; color: #e9c68c; font-size: 13px; line-height: 1.7; }
 #error { color: #ffb7b8; background: #30232b; }
 #retry { margin-left: 12px; border-color: #73505f; }
-[aria-busy="true"] { opacity: .6; }
+#dashboard[aria-busy="true"] { visibility: hidden; }
 .tile, .panel { min-width: 0; border: 1px solid var(--edge); background: var(--panel); border-radius: 13px; }
 .tile { padding: clamp(15px, 1.6vw, 24px); }
 .tile h2 { font-size: 14px; color: #b4c4d6; font-weight: 500; }
