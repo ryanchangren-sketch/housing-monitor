@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>台灣房市景氣監測</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="metrics.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap masthead">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" fill="none">
+          <path d="M3 19 20 5l17 14" stroke="currentColor" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M7 24h6v11H7zm10-5h6v16h-6zm10-4h6v20h-6z" fill="currentColor"/>
+        </svg>
+        <h1>台灣房市景氣監測</h1>
+      </div>
+      <div class="status">
+        <span id="status" role="status">正在讀取資料…</span>
+        <a href="#method" id="info-link">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-8v.5"/></svg>統計說明
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-label="房市篩選">
+      <div class="filters">
+        <label>縣市<select id="city" disabled></select></label>
+        <label>行政區<select id="district" disabled></select></label>
+        <label>住宅分類
+          <select id="kind" disabled>
+            <option>全部住宅</option>
+            <optgroup label="交易類別">
+              <option>預售屋</option><option>新成屋</option><option>中古／其他成屋</option>
+            </optgroup>
+            <optgroup label="建物型態">
+              <option>住宅大樓</option><option>華廈</option><option>公寓</option><option>透天厝</option><option>套房</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>統計月份<select id="month" disabled></select></label>
+      </div>
+      <div class="presets">
+        <span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8.2c0 4.5-6.5 10-6.5 10s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0Z"/><circle cx="10" cy="8" r="2.3"/></svg>快速切換
+        </span>
+        <div id="shortcuts" role="group" aria-label="快速切換區域"></div>
+      </div>
+    </section>
+
+    <div id="warning" class="notice" role="status" hidden></div>
+    <div id="error" class="notice" role="alert" hidden>
+      <span id="error-text"></span><button id="retry">重新讀取</button>
+    </div>
+
+    <div id="dashboard" aria-busy="true">
+      <section id="kpis" aria-label="當月統計" aria-live="polite"></section>
+
+      <div class="panels">
+        <section class="panel trend" aria-labelledby="trend-heading">
+          <div class="panel-head">
+            <h2 id="trend-heading">成交趨勢</h2>
+            <select id="range" aria-label="歷史期間">
+              <option value="60">近 5 年</option><option value="36">近 3 年</option>
+              <option value="12">近 1 年</option><option value="6">近半年</option>
+            </select>
+          </div>
+          <div class="chart-tools">
+            <div class="legend">
+              <button id="show-price" aria-pressed="true" title="切換單價趨勢"><i></i>單價 <span>萬元／坪</span></button>
+              <button id="show-volume" aria-pressed="true" title="切換成交件數"><i></i>成交量 <span>件</span></button>
+            </div>
+            <span id="period"></span>
+          </div>
+          <div class="plot" id="plot">
+            <svg id="chart" role="img" tabindex="0" aria-label="逐月成交趨勢，使用左右方向鍵瀏覽各月數值"></svg>
+            <div id="tooltip" role="status" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel comparison" aria-labelledby="compare-heading">
+          <div class="panel-head"><h2 id="compare-heading">嘉南觀察清單</h2></div>
+          <div id="comparison-period"></div>
+          <table>
+            <thead>
+              <tr><th>區域</th><th>單價中位數</th><th>成交件數</th><th>單價年增</th></tr>
+            </thead>
+            <tbody id="compare"></tbody>
+          </table>
+          <small id="compare-note">單價單位為萬元／坪。點選區域名稱可查看當地成交趨勢。</small>
+        </section>
+      </div>
+    </div>
+
+    <details id="method">
+      <summary>資料來源與統計口徑</summary>
+      <div class="notes">
+        <p id="quality"></p>
+        <p id="district-note"></p>
+        <p>本頁採自訂住宅篩選。用途限住家用、住宅、住商用及住工用，型態限住宅大樓、華廈、公寓、透天厝及套房。排除解約、備註非空、用途不明及缺少有效價格或面積的案件。</p>
+        <p>依交易月份統計符合篩選條件的揭露案件，每筆案件計一次。新成屋指交易年與完工年相差 0 至 2 年的成屋，屋齡未知歸入中古／其他成屋。全部住宅合併預售與成屋，建物型態為另一種分組方式。</p>
+        <p>成交單價採每坪單價中位數，總價採每筆成交總價中位數。車位價格與面積均可用時，單價計算會扣除車位。物件組成會影響中位數，請搭配件數判讀。</p>
+        <p>單價年增率以該月單價中位數除以上年同月數值，再減 1 轉為百分比。兩期皆須至少 10 件。顯示值經四捨五入，年增率按原始精度計算。缺少資料時顯示「—」，圖表保留空缺。</p>
+        <p>成交件數年增率使用今年與去年同月已揭露件數計算，缺任一期即留白。買賣以登記日發布，預售以交易日發布。同案以後續批次修正為準，排除無效日期及交易日超過該批截止日的紀錄。</p>
+        <p id="sources">內政部實價登錄　<a href="https://data.gov.tw/dataset/18703" target="_blank" rel="noopener">歷史季度資料 ↗</a>　<a href="https://data.gov.tw/dataset/77051" target="_blank" rel="noopener">本期資料 ↗</a>　<a href="https://data.gov.tw/dataset/102011" target="_blank" rel="noopener">行政區資料 ↗</a>　<a href="https://data.gov.tw/dataset/35321" target="_blank" rel="noopener">全國路名 ↗</a>　<a href="data/meta.json" target="_blank" rel="noopener">匯入批次及檔案雜湊 ↗</a></p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

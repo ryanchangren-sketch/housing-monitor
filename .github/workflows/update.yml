@@ -1,0 +1,77 @@
+name: Refresh housing data
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      history:
+        description: 重新下載全部官方歷史檔
+        type: boolean
+        default: false
+  schedule:
+    # 每月 2、12、22 日台北時間 07:30
+    - cron: '30 23 1,11,21 * *'
+
+permissions:
+  contents: read
+concurrency:
+  group: housing-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    timeout-minutes: 40
+    env:
+      # Use the verified snapshot when the main branch is first created.
+      REFRESH: ${{ github.event_name != 'push' || !github.event.created }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Cache public MOI archives
+        if: env.REFRESH == 'true'
+        uses: actions/cache@v6
+        with:
+          path: .cache/official/*.zip
+          key: moi-zips-v1-${{ github.run_id }}
+          restore-keys: moi-zips-v1-
+      - name: Download and rebuild from official releases
+        if: env.REFRESH == 'true'
+        env:
+          FORCE_HISTORY: ${{ inputs.history }}
+        run: |
+          if [[ "$FORCE_HISTORY" == true || "$(TZ=Asia/Taipei date +%d)" == 02 ]]; then
+            python3 update.py --history
+          else
+            python3 update.py
+          fi
+      - name: Verify published statistics
+        run: |
+          python3 verify.py
+          node --check public/dashboard.js
+          node --test tests/metrics.test.cjs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified website
+        id: deployment
+        uses: actions/deploy-pages@v5
