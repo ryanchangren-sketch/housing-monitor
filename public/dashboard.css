@@ -250,3 +250,99 @@ th { padding-block:5px; }
 }
 #interpretation { margin-top:6px; font-size:13px; color:#c5d8e9; }
 @media(max-width:600px) { #interpretation { font-size:12px; } }
+
+/* 地圖與同期間排名 */
+.map-link { margin-left:auto; color:var(--mint); text-decoration:none; }
+#atlas, #area-title { scroll-margin-top:16px; }
+.atlas { margin-top:16px; position:relative; }
+.atlas .panel-head { flex-wrap:wrap; }
+.atlas small, #rank-summary, .pager, #map-status { font-size:13px; color:var(--muted); }
+.atlas .map-nav, .atlas-grid, .rank-tools, #map-readout, #map-legend, .pager { display:flex; gap:10px; align-items:center; }
+.atlas select, #rank-search, .map-nav button, .pager button, #map-status button {
+  border:1px solid #30425a; font:inherit; color:var(--light); margin:0; padding:8px 12px;
+  width:auto; border-radius:7px; font-size:14px;
+}
+.atlas select { padding-right:32px; background-position:right 8px center; }
+.atlas .map-nav { flex-wrap:wrap; }
+.atlas .map-nav a { margin-left:6px; text-decoration:none; font-size:13px; }
+.atlas-grid { align-items:stretch; margin-top:18px; gap:clamp(18px,2.2vw,38px); }
+.atlas-grid[hidden] { display:none; }
+.atlas[aria-busy=true] .atlas-grid { visibility:hidden; }
+.atlas:has(.atlas-grid:not([hidden])) #map-status { position:absolute; left:0; right:0; }
+#map-status { text-align:center; padding:40px 8px; }
+.geography, .leaderboard { min-width:0; flex:1; }
+.geography { background:radial-gradient(ellipse at center,#152c40,#0c1726 77%); padding:14px; border-radius:10px; border:1px solid var(--edge); }
+#map-legend { flex-wrap:wrap; justify-content:center; gap:6px 16px; }
+#map-legend span { font-size:12px; display:inline-flex; align-items:center; color:#cad6e7; gap:6px; }
+#map-legend span::before { content:''; width:9px; height:9px; border-radius:3px; background:var(--tone); }
+#map-svg { display:block; width:100%; max-height:510px; margin:8px auto; user-select:none; }
+#map-svg .inset { stroke:#354863; fill:#0b1626; }
+.shape { stroke:#0c1726; stroke-width:1.15; stroke-linejoin:round; cursor:pointer; opacity:.91; }
+.place.over .shape, .place.selected .shape { stroke:white; stroke-width:2; opacity:1; }
+.callout { cursor:pointer; outline:none; }
+.callout text { fill:#dce7f6; font-weight:550; }
+.callout .leader { stroke:#849cba; stroke-width:1; opacity:.58; }
+.callout .anchor { fill:#102138; }
+.callout .leader, .callout .anchor { pointer-events:none; }
+.callout .hit { fill:transparent; }
+.callout:is(.hover,:focus-visible,[aria-pressed=true]) .hit { fill:#253d52; stroke:var(--mint); }
+.callout:is(.hover,:focus-visible,[aria-pressed=true]) .leader { stroke:white; stroke-width:1.7; opacity:1; }
+#map-readout { border-top:1px solid var(--edge); padding-top:12px; flex-wrap:wrap; font-size:14px; gap:5px 12px; }
+#map-readout .badge { font-size:14px; gap:5px; }
+#map-readout span:last-child { flex-basis:100%; color:#c6d8f0; font-size:13px; }
+#map-hint, #rank-note { display:block; margin-top:8px; font-size:12px; line-height:1.7; }
+.rank-tools { margin:16px 0 10px; }
+#rank-search { min-width:0; flex:1; background:var(--bg); }
+#rank-search:focus { outline:1px solid var(--mint); }
+#rank-search::placeholder { color:var(--subtle); }
+#rank-table { margin:5px 0 10px; }
+#rank-table :is(th,td):nth-child(2) { text-align:left; padding-left:6px; }
+#rank-table :is(th,td):first-child { width:36px; color:var(--muted); text-align:center; }
+#rank-table th { padding:8px 0; }
+#rank-table td { padding:4px 0; height:52px; }
+#rank-table button { text-align:left; padding:2px 0; }
+#rank-table button small { font-size:11px; }
+#rank-table tr:has(td) { cursor:pointer; }
+#rank-table tr:has(td):is(:hover,:focus-within) { background:#192d42; }
+#rank-table th.sort-key { color:var(--mint); }
+#rank-table td.sort-key { font-weight:650; }
+#rank-empty { color:var(--muted); padding:24px 4px; }
+.pager { justify-content:space-between; margin-block:14px; }
+.pager button { font-size:13px; padding:6px 12px; }
+@media(max-width:970px) {
+  .atlas-grid { flex-direction:column; }
+  #map-svg { max-height:540px; }
+}
+@media(max-width:700px) {
+  .presets { flex-wrap:wrap; gap:10px; }
+  .map-link { margin-left:0; }
+  .atlas select, #rank-search, .map-nav button { font-size:13px; }
+  .atlas .map-nav { gap:6px; }
+  .atlas .map-nav a { margin-left:2px; }
+  .geography { padding:10px 5px; }
+  #map-readout, #map-hint { padding-inline:6px; }
+  #map-legend { gap:5px 10px; }
+  #map-legend span { font-size:11px; }
+  #map-period, #rank-summary, #map-readout span:last-child { font-size:12px; }
+  .atlas { padding:13px 10px; }
+  .atlas-grid { margin-top:12px; }
+  #rank-table { font-size:12px; }
+  #rank-table :is(th,td):first-child { width:25px; font-size:11px; }
+  #rank-table :is(th,td):nth-child(2) { padding-left:4px; }
+  #rank-table th { font-size:11px; }
+}
+@media(max-width:430px) {
+  #rank-table :is(th,td):last-child { display:none; }
+  #rank-table:has(th:last-child.sort-key) :is(th,td):last-child { display:table-cell; }
+  #rank-table:has(th:last-child.sort-key) :is(th,td):nth-child(5) { display:none; }
+}
+
+.place.offshore .shape { stroke-width:.45; }
+.callout .hit { pointer-events:all; }
+@media(max-width:600px) {
+  #map-legend { display:grid; grid-template-columns:repeat(3,max-content); gap:5px 18px; }
+  #map-legend span { font-size:12px; }
+  .callout text { font-size:18px; }
+  .callout text[font-size="13"] { font-size:14px; }
+  .callout .hit { transform-box:fill-box; transform-origin:center; transform:scaleY(1.03); }
+}

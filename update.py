@@ -272,6 +272,22 @@ def dumps(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
+def export_atlas(result, target, meta):
+    """One small cross-county series per housing filter, without transaction details."""
+    folder = target / "atlas"
+    folder.mkdir()
+    timeline = [row[0] for row in result["全台灣"]["全區|全部住宅"]]
+    for kind in ("全部住宅", "預售屋", "成屋合計", "新成屋", "中古／其他成屋", *sorted(KINDS)):
+        groups = {}
+        for city, areas in DISTRICTS.items():
+            for district in ["全區", *areas]:
+                rows = result[city].get(district + "|" + kind, [])
+                values = {r[0]: [r[1], r[4], r[5]] for r in rows}
+                groups[city + "|" + district] = [values.get(m) for m in timeline]
+        payload = dict(updated=meta["updated"], kind=kind, months=timeline, groups=groups)
+        (folder / (kind + ".json")).write_text(dumps(payload), encoding="utf-8")
+
+
 def export(db, target, official=True):
     db.row_factory = sqlite3.Row
     sources = [dict(r) for r in db.execute("SELECT * FROM imports ORDER BY start")]
@@ -350,6 +366,7 @@ def export(db, target, official=True):
                     f"買賣登記至 {last['end']}，預售交易至 {last['presale_end']}。",
         "sources": sources, "officialSeries": official,
     }
+    export_atlas(result, target, meta)
     (target / "meta.json").write_text(dumps(meta), encoding="utf-8")
     print(first, "至", latest, f"共 {records:,} 筆", dict(markets), flush=True)
 

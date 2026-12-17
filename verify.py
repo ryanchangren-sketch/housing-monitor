@@ -161,6 +161,21 @@ def validate_static(meta, months):
     return by_month
 
 
+def validate_atlas(meta, months, by_month):
+    areas = [(city, area) for city, names in meta["districts"].items() for area in ["全區", *names]]
+    for kind in CATEGORIES:
+        atlas = read(DATA / "atlas" / (kind + ".json"))
+        check(atlas["updated"] == meta["updated"] and atlas["months"] == months
+              and atlas["kind"] == kind, f"{kind} 地圖版本不符")
+        check(len(atlas["groups"]) == 390, "地圖應涵蓋 22 縣市和 368 行政區")
+        for city, area in areas:
+            expected = []
+            for m in months:
+                v = by_month[m].get((city, area, kind))
+                expected.append([v[0], v[3], v[4]] if v else None)
+            check(atlas["groups"][city + "|" + area] == expected, f"{city}{area} {kind} 地圖資料不符")
+
+
 def validate_database(meta, by_month):
     # Recompute from individual records, including the baseline months.
     with sqlite3.connect(DATABASE.as_uri() + "?mode=ro", uri=True) as db:
@@ -197,6 +212,8 @@ def main():
     meta = read(DATA / "meta.json")
     months = validate_meta(meta)
     by_month = validate_static(meta, months)
+    validate_atlas(meta, months, by_month)
+    print("地圖核對通過，所有住宅分類、區域與月份均符合網站統計。")
     print(f"靜態資料通過：22 縣市、368 行政區、120 個交易月與 46 個基準月，共 {meta['records']:,} 筆住宅成交。")
     if not args.static_only and DATABASE.is_file():
         validate_database(meta, by_month)

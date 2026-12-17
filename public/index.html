@@ -7,6 +7,7 @@
   <title>台灣房市景氣監測</title>
   <link rel="stylesheet" href="dashboard.css">
   <script src="metrics.js" defer></script>
+  <script src="atlas.js" defer></script>
   <script src="dashboard.js" defer></script>
 </head>
 <body>
@@ -51,6 +52,7 @@
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8.2c0 4.5-6.5 10-6.5 10s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0Z"/><circle cx="10" cy="8" r="2.3"/></svg>快速切換
         </span>
         <div id="shortcuts" role="group" aria-label="快速切換區域"></div>
+        <a class="map-link" href="#atlas">熱度地圖與排名 ↓</a>
       </div>
     </section>
 
@@ -87,6 +89,52 @@
         </div>
         <div id="mix"></div>
         <p id="interpretation"></p>
+      </section>
+      <section class="panel atlas" id="atlas" aria-labelledby="map-heading" aria-busy="true">
+        <div class="panel-head">
+          <div><h2 id="map-heading">房市熱度地圖</h2><small id="map-period"></small></div>
+          <div class="map-nav">
+            <button id="map-home" hidden>← 全台</button>
+            <select id="map-city" aria-label="地圖範圍"></select>
+            <select id="map-window" aria-label="地圖與排名期間">
+              <option value="3">近 3 個月</option><option value="6">近 6 個月</option>
+            </select>
+            <a href="#area-title">查看概況 ↑</a>
+          </div>
+        </div>
+        <div id="map-status" role="status">載入界線與交易統計中…</div>
+        <div class="atlas-grid" hidden>
+          <div class="geography">
+            <div id="map-legend"></div>
+            <svg id="map-svg" viewBox="0 0 520 510" role="group" aria-label="各區成交熱度"></svg>
+            <div id="map-readout" aria-live="polite"></div>
+            <small id="map-hint"></small>
+          </div>
+          <div class="leaderboard">
+            <div class="panel-head">
+              <h2 id="rank-heading">行政區排名</h2>
+              <select id="rank-scope" aria-label="排名範圍"></select>
+            </div>
+            <div class="rank-tools">
+              <select id="rank-mode" aria-label="排名依據">
+                <option value="heat">成交最熱</option><option value="cold">成交最冷</option>
+                <option value="up">升溫最快</option><option value="down">降溫最快</option>
+                <option value="count">成交件數最高</option><option value="price">單價年增最高</option>
+              </select>
+              <input type="search" id="rank-search" aria-label="搜尋排名區域" placeholder="搜尋縣市或行政區">
+            </div>
+            <div id="rank-summary" role="status"></div>
+            <table aria-labelledby="rank-heading" id="rank-table">
+              <thead><tr><th>排名</th><th>區域</th><th>常態比</th><th>量年增</th><th>件數</th><th>價年增</th></tr></thead>
+              <tbody id="ranks"></tbody>
+            </table>
+            <div id="rank-empty" hidden></div>
+            <div class="pager">
+              <button id="rank-prev">上一頁</button><span id="rank-page"></span><button id="rank-next">下一頁</button>
+            </div>
+            <small id="rank-note"></small>
+          </div>
+        </div>
       </section>
       <h2 id="monthly"></h2>
       <section id="kpis" aria-label="當月統計" aria-live="polite"></section>
@@ -144,6 +192,8 @@
         <p>本站自訂燈號反映篩選後的住宅成交熱度。以所選月份為終點，近 3 或 6 個月總件數除以前三年相同期間件數的中位數。常態比低於 65% 為藍燈，達 65%、85%、115%、135% 依序為黃藍、綠、黃紅、紅燈。四段期間各需每月有揭露且各滿 30 件，揭露未完整或樣本不足時顯示灰燈。</p>
         <p>趨勢箭頭看期間成交量年增，達 +5% 為回溫，低至 −5% 為降溫，其餘為持平。量價象限按成交量和每坪單價中位數的年增正負判定，顯示至小數一位為零時列為持平。兩期各月均須有資料且各期至少 30 件。期間單價由所有個案合併後取中位數。成屋合計包含新成屋及中古／其他成屋。</p>
         <p>2021 年 7 月起<a href="https://lvr.land.moi.gov.tw/R11/jsp/qa.jsp">預售申報制度變更</a>。跨制度比較及各年主要用途、備註填寫差異均會影響樣本。燈號僅代表本頁篩選後的揭露案件，不等同全市場移轉量。</p>
+        <p>排名只列可判燈的地區，同值同名次。升溫與降溫依期間成交件數年增率排序，分別要求至少 +5% 或至多 −5%。價年增以期間單價中位數計算。搜尋保留原名次。各期均套用同一版行政界線。</p>
+        <p>界線取自<a href="https://data.gov.tw/dataset/7441">內政部國土測繪中心鄉鎮市區界線</a>（民國 114 年 3 月 18 日版，<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>）。為便於閱讀，界線已簡化，離島另圖顯示，略去部分遠離本島的小島礁。地圖僅供統計參考。</p>
         <p id="district-note"></p>
         <p>本頁採自訂住宅篩選。用途限住家用、住宅、住商用及住工用，型態限住宅大樓、華廈、公寓、透天厝及套房。排除解約、備註非空、用途不明及缺少有效價格或面積的案件。</p>
         <p>依交易月份統計符合篩選條件的揭露案件，每筆案件計一次。新成屋指交易年與完工年相差 0 至 2 年的成屋，屋齡未知歸入中古／其他成屋。全部住宅合併預售與成屋，建物型態為另一種分組方式。</p>

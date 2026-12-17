@@ -227,14 +227,20 @@ function showBacktest() {
     fmt(g.neutralMae,2) + ' 級。';
 }
 
-for (const b of document.querySelectorAll('[data-size]')) {
-  b.onclick = () => {
-    size = Number(b.dataset.size);
-    for (const item of b.parentElement.children) item.setAttribute('aria-pressed', String(b === item));
-    showBacktest();
-    if (meta) render();
-  };
+function setWindow(value) {
+  size = Number(value);
+  for (const item of document.querySelectorAll('[data-size]')) {
+    item.setAttribute('aria-pressed', String(Number(item.dataset.size) === size));
+  }
+  $('map-window').value = String(size);
+  showBacktest();
+  if (meta) render();
 }
+
+for (const b of document.querySelectorAll('[data-size]')) {
+  b.onclick = () => setWindow(b.dataset.size);
+}
+$('map-window').onchange = e => setWindow(e.target.value);
 
 function showWarnings(city, district, current, month) {
   const warnings = [];
@@ -263,6 +269,8 @@ function showError(text) {
   $('error').hidden = false;
 }
 
+const atlas = createAtlas();
+
 async function render() {
   const token = ++sequence;
   const city = $('city').value;
@@ -270,6 +278,7 @@ async function render() {
   const month = $('month').value;
   const kind = $('kind').value;
   $('dashboard').setAttribute('aria-busy', 'true');
+  atlas.render({city,district,month,kind,size,token});
   const area = district === '全區' ? city : city + district;
   $('warning').textContent = '正在讀取' + area + ' ' + month + ' 的成交資料…';
   $('warning').hidden = false;
@@ -325,6 +334,7 @@ async function init() {
     $('district-note').textContent = '行政區優先採官方欄位或門牌所列區名。嘉義市與新竹市另以戶政司歷年路名比對，僅在路名對應單一區時推定歸屬。'
       + (missing.length ? '無法確認的案件僅計入縣市及全台，十年內共計' + missing.join('、') + '。' : '');
     selectOptions('city', cities);
+    selectOptions('map-city', cities);
     selectOptions('month', [...months].reverse());
     $('month').value = months.includes(meta.recommendedMonth) ? meta.recommendedMonth : months.at(-1);
     for (const id of ['city', 'kind', 'month']) $(id).disabled = false;

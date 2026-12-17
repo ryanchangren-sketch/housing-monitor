@@ -56,13 +56,14 @@ jobs:
         run: |
           python3 verify.py
           node --check public/dashboard.js
-          node --test tests/metrics.test.cjs
+          node --check public/atlas.js
+          node --test tests/*.test.cjs
       - name: Replay ten years and rebuild the public report
         run: node backtest.cjs --write > /dev/null
       - name: Version dashboard assets for Pages caches
         run: |
-          sed -i -E "s@(src|href)=\"(dashboard\.css|dashboard\.js|metrics\.js)\"@\1=\"\2?v=${GITHUB_SHA}\"@g" public/index.html
-          test "$(grep -cF "?v=${GITHUB_SHA}" public/index.html)" -eq 3
+          sed -i -E "s@(src|href)=\"(dashboard\.css|dashboard\.js|atlas\.js|metrics\.js)\"@\1=\"\2?v=${GITHUB_SHA}\"@g" public/index.html
+          test "$(grep -cF "?v=${GITHUB_SHA}" public/index.html)" -eq 4
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
