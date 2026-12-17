@@ -1,0 +1,1450 @@
+{
+  "release": "2026-12-11",
+  "updated": "2026-12-17T21:41:50+08:00",
+  "from": "2016-12",
+  "through": "2026-09",
+  "cutoff": "2021-11",
+  "target": "後三個月成交量相對過去三年同期中位數的燈號",
+  "groups": {
+    "全台 / 3": {
+      "months": 118,
+      "lit": 118,
+      "pairs": 115,
+      "exact": 55,
+      "withinOne": 103,
+      "absoluteError": 77,
+      "neutralError": 135,
+      "levels": [
+        {
+          "n": 17,
+          "meanFuture": 54.118
+        },
+        {
+          "n": 18,
+          "meanFuture": 88.354
+        },
+        {
+          "n": 32,
+          "meanFuture": 104.924
+        },
+        {
+          "n": 16,
+          "meanFuture": 117.673
+        },
+        {
+          "n": 32,
+          "meanFuture": 137.832
+        }
+      ],
+      "four": {
+        "pairs": 115,
+        "heatError": 77,
+        "compositeError": 88,
+        "heatMae": 0.67,
+        "compositeMae": 0.765
+      },
+      "mae": 0.67,
+      "neutralMae": 1.174
+    },
+    "全台・前段 / 3": {
+      "months": 57,
+      "lit": 57,
+      "pairs": 57,
+      "exact": 30,
+      "withinOne": 53,
+      "absoluteError": 33,
+      "neutralError": 58,
+      "levels": [
+        {
+          "n": 0,
+          "meanFuture": null
+        },
+        {
+          "n": 6,
+          "meanFuture": 112.053
+        },
+        {
+          "n": 21,
+          "meanFuture": 103.157
+        },
+        {
+          "n": 9,
+          "meanFuture": 129.237
+        },
+        {
+          "n": 21,
+          "meanFuture": 142.38
+        }
+      ],
+      "four": {
+        "pairs": 57,
+        "heatError": 33,
+        "compositeError": 34,
+        "heatMae": 0.579,
+        "compositeMae": 0.596
+      },
+      "mae": 0.579,
+      "neutralMae": 1.018
+    },
+    "全台・每季取樣 / 3": {
+      "months": 40,
+      "lit": 40,
+      "pairs": 39,
+      "exact": 17,
+      "withinOne": 34,
+      "absoluteError": 27,
+      "neutralError": 41,
+      "levels": [
+        {
+          "n": 6,
+          "meanFuture": 51.763
+        },
+        {
+          "n": 6,
+          "meanFuture": 89.475
+        },
+        {
+          "n": 14,
+          "meanFuture": 103.71
+        },
+        {
+          "n": 4,
+          "meanFuture": 133.194
+        },
+        {
+          "n": 9,
+          "meanFuture": 138.222
+        }
+      ],
+      "four": {
+        "pairs": 39,
+        "heatError": 27,
+        "compositeError": 32,
+        "heatMae": 0.692,
+        "compositeMae": 0.821
+      },
+      "mae": 0.692,
+      "neutralMae": 1.051
+    },
+    "舊制 / 3": {
+      "months": 52,
+      "lit": 52,
+      "pairs": 52,
+      "exact": 30,
+      "withinOne": 50,
+      "absoluteError": 24,
+      "neutralError": 52,
+      "levels": [
+        {
+          "n": 0,
+          "meanFuture": null
+        },
+        {
+          "n": 3,
+          "meanFuture": 90.022
+        },
+        {
+          "n": 19,
+          "meanFuture": 106.313
+        },
+        {
+          "n": 9,
+          "meanFuture": 129.237
+        },
+        {
+          "n": 21,
+          "meanFuture": 142.38
+        }
+      ],
+      "four": {
+        "pairs": 52,
+        "heatError": 24,
+        "compositeError": 26,
+        "heatMae": 0.462,
+        "compositeMae": 0.5
+      },
+      "mae": 0.462,
+      "neutralMae": 1
+    },
+    "全台 / 6": {
+      "months": 118,
+      "lit": 118,
+      "pairs": 115,
+      "exact": 52,
+      "withinOne": 96,
+      "absoluteError": 89,
+      "neutralError": 135,
+      "levels": [
+        {
+          "n": 18,
+          "meanFuture": 54.787
+        },
+        {
+          "n": 15,
+          "meanFuture": 96.788
+        },
+        {
+          "n": 39,
+          "meanFuture": 106.278
+        },
+        {
+          "n": 11,
+          "meanFuture": 123.783
+        },
+        {
+          "n": 32,
+          "meanFuture": 131.778
+        }
+      ],
+      "four": {
+        "pairs": 115,
+        "heatError": 89,
+        "compositeError": 102,
+        "heatMae": 0.774,
+        "compositeMae": 0.887
+      },
+      "mae": 0.774,
+      "neutralMae": 1.174
+    },
+    "全台・前段 / 6": {
+      "months": 57,
+      "lit": 57,
+      "pairs": 57,
+      "exact": 28,
+      "withinOne": 51,
+      "absoluteError": 37,
+      "neutralError": 58,
+      "levels": [
+        {
+          "n": 0,
+          "meanFuture": null
+        },
+        {
+          "n": 8,
+          "meanFuture": 105.453
+        },
+        {
+          "n": 21,
+          "meanFuture": 108.222
+        },
+        {
+          "n": 5,
+          "meanFuture": 122.414
+        },
+        {
+          "n": 23,
+          "meanFuture": 141.885
+        }
+      ],
+      "four": {
+        "pairs": 57,
+        "heatError": 37,
+        "compositeError": 38,
+        "heatMae": 0.649,
+        "compositeMae": 0.667
+      },
+      "mae": 0.649,
+      "neutralMae": 1.018
+    },
+    "全台・每季取樣 / 6": {
+      "months": 40,
+      "lit": 40,
+      "pairs": 39,
+      "exact": 16,
+      "withinOne": 33,
+      "absoluteError": 31,
+      "neutralError": 41,
+      "levels": [
+        {
+          "n": 6,
+          "meanFuture": 53.658
+        },
+        {
+          "n": 5,
+          "meanFuture": 85.863
+        },
+        {
+          "n": 13,
+          "meanFuture": 107.696
+        },
+        {
+          "n": 5,
+          "meanFuture": 131.432
+        },
+        {
+          "n": 10,
+          "meanFuture": 126.766
+        }
+      ],
+      "four": {
+        "pairs": 39,
+        "heatError": 31,
+        "compositeError": 36,
+        "heatMae": 0.795,
+        "compositeMae": 0.923
+      },
+      "mae": 0.795,
+      "neutralMae": 1.051
+    },
+    "舊制 / 6": {
+      "months": 52,
+      "lit": 52,
+      "pairs": 52,
+      "exact": 27,
+      "withinOne": 48,
+      "absoluteError": 29,
+      "neutralError": 52,
+      "levels": [
+        {
+          "n": 0,
+          "meanFuture": null
+        },
+        {
+          "n": 6,
+          "meanFuture": 92.642
+        },
+        {
+          "n": 18,
+          "meanFuture": 111.769
+        },
+        {
+          "n": 5,
+          "meanFuture": 122.414
+        },
+        {
+          "n": 23,
+          "meanFuture": 141.885
+        }
+      ],
+      "four": {
+        "pairs": 52,
+        "heatError": 29,
+        "compositeError": 31,
+        "heatMae": 0.558,
+        "compositeMae": 0.596
+      },
+      "mae": 0.558,
+      "neutralMae": 1
+    },
+    "全台・後段 / 3": {
+      "months": 58,
+      "lit": 58,
+      "pairs": 55,
+      "exact": 24,
+      "withinOne": 48,
+      "absoluteError": 41,
+      "neutralError": 72,
+      "levels": [
+        {
+          "n": 17,
+          "meanFuture": 54.118
+        },
+        {
+          "n": 12,
+          "meanFuture": 76.504
+        },
+        {
+          "n": 10,
+          "meanFuture": 104.216
+        },
+        {
+          "n": 7,
+          "meanFuture": 102.805
+        },
+        {
+          "n": 9,
+          "meanFuture": 126.622
+        }
+      ],
+      "four": {
+        "pairs": 55,
+        "heatError": 41,
+        "compositeError": 52,
+        "heatMae": 0.745,
+        "compositeMae": 0.945
+      },
+      "mae": 0.745,
+      "neutralMae": 1.309
+    },
+    "全台・後段 / 6": {
+      "months": 58,
+      "lit": 58,
+      "pairs": 55,
+      "exact": 23,
+      "withinOne": 44,
+      "absoluteError": 48,
+      "neutralError": 72,
+      "levels": [
+        {
+          "n": 18,
+          "meanFuture": 54.787
+        },
+        {
+          "n": 7,
+          "meanFuture": 86.885
+        },
+        {
+          "n": 16,
+          "meanFuture": 98.4
+        },
+        {
+          "n": 5,
+          "meanFuture": 123.434
+        },
+        {
+          "n": 9,
+          "meanFuture": 105.947
+        }
+      ],
+      "four": {
+        "pairs": 55,
+        "heatError": 48,
+        "compositeError": 61,
+        "heatMae": 0.873,
+        "compositeMae": 1.109
+      },
+      "mae": 0.873,
+      "neutralMae": 1.309
+    },
+    "新制 / 3": {
+      "months": 25,
+      "lit": 25,
+      "pairs": 22,
+      "exact": 14,
+      "withinOne": 21,
+      "absoluteError": 9,
+      "neutralError": 41,
+      "levels": [
+        {
+          "n": 17,
+          "meanFuture": 54.118
+        },
+        {
+          "n": 4,
+          "meanFuture": 53.305
+        },
+        {
+          "n": 1,
+          "meanFuture": 52.82
+        },
+        {
+          "n": 0,
+          "meanFuture": null
+        },
+        {
+          "n": 0,
+          "meanFuture": null
+        }
+      ],
+      "four": {
+        "pairs": 22,
+        "heatError": 9,
+        "compositeError": 17,
+        "heatMae": 0.409,
+        "compositeMae": 0.773
+      },
+      "mae": 0.409,
+      "neutralMae": 1.864
+    },
+    "新制 / 6": {
+      "months": 22,
+      "lit": 22,
+      "pairs": 19,
+      "exact": 15,
+      "withinOne": 19,
+      "absoluteError": 4,
+      "neutralError": 35,
+      "levels": [
+        {
+          "n": 18,
+          "meanFuture": 54.787
+        },
+        {
+          "n": 1,
+          "meanFuture": 50.118
+        },
+        {
+          "n": 0,
+          "meanFuture": null
+        },
+        {
+          "n": 0,
+          "meanFuture": null
+        },
+        {
+          "n": 0,
+          "meanFuture": null
+        }
+      ],
+      "four": {
+        "pairs": 19,
+        "heatError": 4,
+        "compositeError": 13,
+        "heatMae": 0.211,
+        "compositeMae": 0.684
+      },
+      "mae": 0.211,
+      "neutralMae": 1.842
+    },
+    "縣市 / 3": {
+      "months": 2596,
+      "lit": 2425,
+      "pairs": 2356,
+      "exact": 1168,
+      "withinOne": 2024,
+      "absoluteError": 1582,
+      "neutralError": 2482,
+      "levels": [
+        {
+          "n": 381,
+          "meanFuture": 57.304
+        },
+        {
+          "n": 380,
+          "meanFuture": 86.295
+        },
+        {
+          "n": 783,
+          "meanFuture": 102.937
+        },
+        {
+          "n": 350,
+          "meanFuture": 121.142
+        },
+        {
+          "n": 462,
+          "meanFuture": 143.734
+        }
+      ],
+      "four": {
+        "pairs": 1356,
+        "heatError": 891,
+        "compositeError": 1161,
+        "heatMae": 0.657,
+        "compositeMae": 0.856
+      },
+      "mae": 0.671,
+      "neutralMae": 1.053
+    },
+    "縣市・前段 / 3": {
+      "months": 1254,
+      "lit": 1144,
+      "pairs": 1138,
+      "exact": 573,
+      "withinOne": 994,
+      "absoluteError": 731,
+      "neutralError": 982,
+      "levels": [
+        {
+          "n": 17,
+          "meanFuture": 104.463
+        },
+        {
+          "n": 127,
+          "meanFuture": 102.483
+        },
+        {
+          "n": 493,
+          "meanFuture": 105.838
+        },
+        {
+          "n": 202,
+          "meanFuture": 125.664
+        },
+        {
+          "n": 299,
+          "meanFuture": 151.689
+        }
+      ],
+      "four": {
+        "pairs": 433,
+        "heatError": 280,
+        "compositeError": 319,
+        "heatMae": 0.647,
+        "compositeMae": 0.737
+      },
+      "mae": 0.642,
+      "neutralMae": 0.863
+    },
+    "縣市・每季取樣 / 3": {
+      "months": 880,
+      "lit": 820,
+      "pairs": 795,
+      "exact": 395,
+      "withinOne": 684,
+      "absoluteError": 521,
+      "neutralError": 817,
+      "levels": [
+        {
+          "n": 128,
+          "meanFuture": 54.754
+        },
+        {
+          "n": 133,
+          "meanFuture": 85.135
+        },
+        {
+          "n": 276,
+          "meanFuture": 103.691
+        },
+        {
+          "n": 111,
+          "meanFuture": 120.634
+        },
+        {
+          "n": 147,
+          "meanFuture": 145.465
+        }
+      ],
+      "four": {
+        "pairs": 465,
+        "heatError": 301,
+        "compositeError": 397,
+        "heatMae": 0.647,
+        "compositeMae": 0.854
+      },
+      "mae": 0.655,
+      "neutralMae": 1.028
+    },
+    "縣市 / 6": {
+      "months": 2596,
+      "lit": 2432,
+      "pairs": 2363,
+      "exact": 1085,
+      "withinOne": 1964,
+      "absoluteError": 1760,
+      "neutralError": 2487,
+      "levels": [
+        {
+          "n": 344,
+          "meanFuture": 56.553
+        },
+        {
+          "n": 339,
+          "meanFuture": 86.575
+        },
+        {
+          "n": 894,
+          "meanFuture": 105.307
+        },
+        {
+          "n": 352,
+          "meanFuture": 118.213
+        },
+        {
+          "n": 434,
+          "meanFuture": 139.174
+        }
+      ],
+      "four": {
+        "pairs": 1414,
+        "heatError": 1088,
+        "compositeError": 1288,
+        "heatMae": 0.769,
+        "compositeMae": 0.911
+      },
+      "mae": 0.745,
+      "neutralMae": 1.052
+    },
+    "縣市・前段 / 6": {
+      "months": 1254,
+      "lit": 1151,
+      "pairs": 1145,
+      "exact": 559,
+      "withinOne": 991,
+      "absoluteError": 756,
+      "neutralError": 987,
+      "levels": [
+        {
+          "n": 9,
+          "meanFuture": 80.16
+        },
+        {
+          "n": 105,
+          "meanFuture": 103.204
+        },
+        {
+          "n": 526,
+          "meanFuture": 108.05
+        },
+        {
+          "n": 202,
+          "meanFuture": 123.973
+        },
+        {
+          "n": 303,
+          "meanFuture": 149.191
+        }
+      ],
+      "four": {
+        "pairs": 473,
+        "heatError": 328,
+        "compositeError": 345,
+        "heatMae": 0.693,
+        "compositeMae": 0.729
+      },
+      "mae": 0.66,
+      "neutralMae": 0.862
+    },
+    "縣市・每季取樣 / 6": {
+      "months": 880,
+      "lit": 824,
+      "pairs": 799,
+      "exact": 366,
+      "withinOne": 665,
+      "absoluteError": 593,
+      "neutralError": 821,
+      "levels": [
+        {
+          "n": 118,
+          "meanFuture": 55.957
+        },
+        {
+          "n": 120,
+          "meanFuture": 84.158
+        },
+        {
+          "n": 299,
+          "meanFuture": 105.695
+        },
+        {
+          "n": 116,
+          "meanFuture": 121.25
+        },
+        {
+          "n": 146,
+          "meanFuture": 136.517
+        }
+      ],
+      "four": {
+        "pairs": 483,
+        "heatError": 366,
+        "compositeError": 441,
+        "heatMae": 0.758,
+        "compositeMae": 0.913
+      },
+      "mae": 0.742,
+      "neutralMae": 1.028
+    },
+    "縣市・後段 / 3": {
+      "months": 1276,
+      "lit": 1218,
+      "pairs": 1155,
+      "exact": 559,
+      "withinOne": 974,
+      "absoluteError": 817,
+      "neutralError": 1419,
+      "levels": [
+        {
+          "n": 364,
+          "meanFuture": 55.101
+        },
+        {
+          "n": 249,
+          "meanFuture": 77.626
+        },
+        {
+          "n": 270,
+          "meanFuture": 96.099
+        },
+        {
+          "n": 133,
+          "meanFuture": 112.992
+        },
+        {
+          "n": 139,
+          "meanFuture": 122.91
+        }
+      ],
+      "four": {
+        "pairs": 899,
+        "heatError": 601,
+        "compositeError": 832,
+        "heatMae": 0.669,
+        "compositeMae": 0.925
+      },
+      "mae": 0.707,
+      "neutralMae": 1.229
+    },
+    "縣市・後段 / 6": {
+      "months": 1276,
+      "lit": 1218,
+      "pairs": 1155,
+      "exact": 516,
+      "withinOne": 929,
+      "absoluteError": 932,
+      "neutralError": 1419,
+      "levels": [
+        {
+          "n": 335,
+          "meanFuture": 55.919
+        },
+        {
+          "n": 226,
+          "meanFuture": 78.041
+        },
+        {
+          "n": 329,
+          "meanFuture": 97.008
+        },
+        {
+          "n": 139,
+          "meanFuture": 106.658
+        },
+        {
+          "n": 126,
+          "meanFuture": 113.76
+        }
+      ],
+      "four": {
+        "pairs": 920,
+        "heatError": 733,
+        "compositeError": 925,
+        "heatMae": 0.797,
+        "compositeMae": 1.005
+      },
+      "mae": 0.807,
+      "neutralMae": 1.229
+    },
+    "行政區 / 3": {
+      "months": 43424,
+      "lit": 17229,
+      "pairs": 15949,
+      "exact": 6978,
+      "withinOne": 12240,
+      "absoluteError": 13944,
+      "neutralError": 19230,
+      "levels": [
+        {
+          "n": 3030,
+          "meanFuture": 66.343
+        },
+        {
+          "n": 2696,
+          "meanFuture": 90.452
+        },
+        {
+          "n": 4102,
+          "meanFuture": 106.2
+        },
+        {
+          "n": 1926,
+          "meanFuture": 123.945
+        },
+        {
+          "n": 4195,
+          "meanFuture": 169.214
+        }
+      ],
+      "four": {
+        "pairs": 4812,
+        "heatError": 4394,
+        "compositeError": 5005,
+        "heatMae": 0.913,
+        "compositeMae": 1.04
+      },
+      "mae": 0.874,
+      "neutralMae": 1.206
+    },
+    "行政區・前段 / 3": {
+      "months": 20976,
+      "lit": 7928,
+      "pairs": 7553,
+      "exact": 3332,
+      "withinOne": 5906,
+      "absoluteError": 6342,
+      "neutralError": 8199,
+      "levels": [
+        {
+          "n": 491,
+          "meanFuture": 98.183
+        },
+        {
+          "n": 1120,
+          "meanFuture": 100.263
+        },
+        {
+          "n": 2316,
+          "meanFuture": 110.057
+        },
+        {
+          "n": 1143,
+          "meanFuture": 126.387
+        },
+        {
+          "n": 2483,
+          "meanFuture": 179.909
+        }
+      ],
+      "four": {
+        "pairs": 943,
+        "heatError": 757,
+        "compositeError": 846,
+        "heatMae": 0.803,
+        "compositeMae": 0.897
+      },
+      "mae": 0.84,
+      "neutralMae": 1.086
+    },
+    "行政區・每季取樣 / 3": {
+      "months": 14720,
+      "lit": 5844,
+      "pairs": 5406,
+      "exact": 2335,
+      "withinOne": 4165,
+      "absoluteError": 4685,
+      "neutralError": 6497,
+      "levels": [
+        {
+          "n": 1027,
+          "meanFuture": 64.155
+        },
+        {
+          "n": 946,
+          "meanFuture": 90.65
+        },
+        {
+          "n": 1383,
+          "meanFuture": 106.42
+        },
+        {
+          "n": 658,
+          "meanFuture": 124.221
+        },
+        {
+          "n": 1392,
+          "meanFuture": 167.91
+        }
+      ],
+      "four": {
+        "pairs": 1623,
+        "heatError": 1490,
+        "compositeError": 1708,
+        "heatMae": 0.918,
+        "compositeMae": 1.052
+      },
+      "mae": 0.867,
+      "neutralMae": 1.202
+    },
+    "行政區 / 6": {
+      "months": 43424,
+      "lit": 22462,
+      "pairs": 16784,
+      "exact": 6800,
+      "withinOne": 12456,
+      "absoluteError": 15824,
+      "neutralError": 20170,
+      "levels": [
+        {
+          "n": 2841,
+          "meanFuture": 67.981
+        },
+        {
+          "n": 2906,
+          "meanFuture": 91.301
+        },
+        {
+          "n": 4716,
+          "meanFuture": 109.518
+        },
+        {
+          "n": 2116,
+          "meanFuture": 123.386
+        },
+        {
+          "n": 4205,
+          "meanFuture": 166.323
+        }
+      ],
+      "four": {
+        "pairs": 6361,
+        "heatError": 6371,
+        "compositeError": 6858,
+        "heatMae": 1.002,
+        "compositeMae": 1.078
+      },
+      "mae": 0.943,
+      "neutralMae": 1.202
+    },
+    "行政區・前段 / 6": {
+      "months": 20976,
+      "lit": 10455,
+      "pairs": 7980,
+      "exact": 3406,
+      "withinOne": 6182,
+      "absoluteError": 6821,
+      "neutralError": 8684,
+      "levels": [
+        {
+          "n": 366,
+          "meanFuture": 97.165
+        },
+        {
+          "n": 1171,
+          "meanFuture": 99.708
+        },
+        {
+          "n": 2635,
+          "meanFuture": 113.104
+        },
+        {
+          "n": 1232,
+          "meanFuture": 127.841
+        },
+        {
+          "n": 2576,
+          "meanFuture": 179.143
+        }
+      ],
+      "four": {
+        "pairs": 1253,
+        "heatError": 1072,
+        "compositeError": 1095,
+        "heatMae": 0.856,
+        "compositeMae": 0.874
+      },
+      "mae": 0.855,
+      "neutralMae": 1.088
+    },
+    "行政區・每季取樣 / 6": {
+      "months": 14720,
+      "lit": 7612,
+      "pairs": 5685,
+      "exact": 2289,
+      "withinOne": 4228,
+      "absoluteError": 5346,
+      "neutralError": 6814,
+      "levels": [
+        {
+          "n": 985,
+          "meanFuture": 68.144
+        },
+        {
+          "n": 989,
+          "meanFuture": 90.722
+        },
+        {
+          "n": 1593,
+          "meanFuture": 109.844
+        },
+        {
+          "n": 713,
+          "meanFuture": 121.246
+        },
+        {
+          "n": 1405,
+          "meanFuture": 165.995
+        }
+      ],
+      "four": {
+        "pairs": 2165,
+        "heatError": 2153,
+        "compositeError": 2327,
+        "heatMae": 0.994,
+        "compositeMae": 1.075
+      },
+      "mae": 0.94,
+      "neutralMae": 1.199
+    },
+    "行政區・後段 / 3": {
+      "months": 21344,
+      "lit": 8824,
+      "pairs": 7943,
+      "exact": 3428,
+      "withinOne": 5983,
+      "absoluteError": 7245,
+      "neutralError": 10481,
+      "levels": [
+        {
+          "n": 2527,
+          "meanFuture": 60.055
+        },
+        {
+          "n": 1536,
+          "meanFuture": 82.493
+        },
+        {
+          "n": 1655,
+          "meanFuture": 99.485
+        },
+        {
+          "n": 706,
+          "meanFuture": 117.724
+        },
+        {
+          "n": 1519,
+          "meanFuture": 147.785
+        }
+      ],
+      "four": {
+        "pairs": 3738,
+        "heatError": 3535,
+        "compositeError": 4045,
+        "heatMae": 0.946,
+        "compositeMae": 1.082
+      },
+      "mae": 0.912,
+      "neutralMae": 1.32
+    },
+    "行政區・後段 / 6": {
+      "months": 21344,
+      "lit": 11404,
+      "pairs": 8336,
+      "exact": 3255,
+      "withinOne": 5967,
+      "absoluteError": 8475,
+      "neutralError": 10922,
+      "levels": [
+        {
+          "n": 2458,
+          "meanFuture": 63.468
+        },
+        {
+          "n": 1621,
+          "meanFuture": 83.111
+        },
+        {
+          "n": 1881,
+          "meanFuture": 101.06
+        },
+        {
+          "n": 828,
+          "meanFuture": 113.699
+        },
+        {
+          "n": 1548,
+          "meanFuture": 140.501
+        }
+      ],
+      "four": {
+        "pairs": 5015,
+        "heatError": 5188,
+        "compositeError": 5675,
+        "heatMae": 1.034,
+        "compositeMae": 1.132
+      },
+      "mae": 1.017,
+      "neutralMae": 1.31
+    },
+    "新營區 / 3": {
+      "months": 118,
+      "lit": 118,
+      "pairs": 115,
+      "exact": 42,
+      "withinOne": 97,
+      "absoluteError": 97,
+      "neutralError": 115,
+      "levels": [
+        {
+          "n": 17,
+          "meanFuture": 67.125
+        },
+        {
+          "n": 19,
+          "meanFuture": 88.876
+        },
+        {
+          "n": 35,
+          "meanFuture": 106.15
+        },
+        {
+          "n": 27,
+          "meanFuture": 125.615
+        },
+        {
+          "n": 17,
+          "meanFuture": 111.769
+        }
+      ],
+      "four": {
+        "pairs": 32,
+        "heatError": 28,
+        "compositeError": 35,
+        "heatMae": 0.875,
+        "compositeMae": 1.094
+      },
+      "mae": 0.843,
+      "neutralMae": 1
+    },
+    "新營區 / 6": {
+      "months": 118,
+      "lit": 118,
+      "pairs": 115,
+      "exact": 45,
+      "withinOne": 93,
+      "absoluteError": 97,
+      "neutralError": 115,
+      "levels": [
+        {
+          "n": 12,
+          "meanFuture": 56.638
+        },
+        {
+          "n": 22,
+          "meanFuture": 96.575
+        },
+        {
+          "n": 43,
+          "meanFuture": 105.434
+        },
+        {
+          "n": 26,
+          "meanFuture": 122.324
+        },
+        {
+          "n": 12,
+          "meanFuture": 109.857
+        }
+      ],
+      "four": {
+        "pairs": 31,
+        "heatError": 31,
+        "compositeError": 36,
+        "heatMae": 1,
+        "compositeMae": 1.161
+      },
+      "mae": 0.843,
+      "neutralMae": 1
+    },
+    "嘉義市 / 3": {
+      "months": 118,
+      "lit": 118,
+      "pairs": 115,
+      "exact": 58,
+      "withinOne": 109,
+      "absoluteError": 63,
+      "neutralError": 88,
+      "levels": [
+        {
+          "n": 15,
+          "meanFuture": 60.266
+        },
+        {
+          "n": 23,
+          "meanFuture": 78.433
+        },
+        {
+          "n": 49,
+          "meanFuture": 101.355
+        },
+        {
+          "n": 24,
+          "meanFuture": 118.217
+        },
+        {
+          "n": 4,
+          "meanFuture": 121.444
+        }
+      ],
+      "four": {
+        "pairs": 45,
+        "heatError": 31,
+        "compositeError": 40,
+        "heatMae": 0.689,
+        "compositeMae": 0.889
+      },
+      "mae": 0.548,
+      "neutralMae": 0.765
+    },
+    "嘉義市 / 6": {
+      "months": 118,
+      "lit": 118,
+      "pairs": 115,
+      "exact": 48,
+      "withinOne": 104,
+      "absoluteError": 78,
+      "neutralError": 88,
+      "levels": [
+        {
+          "n": 13,
+          "meanFuture": 65.137
+        },
+        {
+          "n": 24,
+          "meanFuture": 82.813
+        },
+        {
+          "n": 48,
+          "meanFuture": 97.427
+        },
+        {
+          "n": 26,
+          "meanFuture": 114.641
+        },
+        {
+          "n": 4,
+          "meanFuture": 126.468
+        }
+      ],
+      "four": {
+        "pairs": 43,
+        "heatError": 38,
+        "compositeError": 41,
+        "heatMae": 0.884,
+        "compositeMae": 0.953
+      },
+      "mae": 0.678,
+      "neutralMae": 0.765
+    },
+    "太保市 / 3": {
+      "months": 118,
+      "lit": 92,
+      "pairs": 74,
+      "exact": 38,
+      "withinOne": 56,
+      "absoluteError": 63,
+      "neutralError": 113,
+      "levels": [
+        {
+          "n": 17,
+          "meanFuture": 55.326
+        },
+        {
+          "n": 6,
+          "meanFuture": 92.504
+        },
+        {
+          "n": 9,
+          "meanFuture": 108.731
+        },
+        {
+          "n": 14,
+          "meanFuture": 149.728
+        },
+        {
+          "n": 28,
+          "meanFuture": 168.914
+        }
+      ],
+      "four": {
+        "pairs": 19,
+        "heatError": 36,
+        "compositeError": 35,
+        "heatMae": 1.895,
+        "compositeMae": 1.842
+      },
+      "mae": 0.851,
+      "neutralMae": 1.527
+    },
+    "太保市 / 6": {
+      "months": 118,
+      "lit": 116,
+      "pairs": 88,
+      "exact": 35,
+      "withinOne": 61,
+      "absoluteError": 88,
+      "neutralError": 129,
+      "levels": [
+        {
+          "n": 16,
+          "meanFuture": 63.337
+        },
+        {
+          "n": 3,
+          "meanFuture": 35.037
+        },
+        {
+          "n": 19,
+          "meanFuture": 140.84
+        },
+        {
+          "n": 14,
+          "meanFuture": 110.446
+        },
+        {
+          "n": 36,
+          "meanFuture": 171.24
+        }
+      ],
+      "four": {
+        "pairs": 20,
+        "heatError": 31,
+        "compositeError": 32,
+        "heatMae": 1.55,
+        "compositeMae": 1.6
+      },
+      "mae": 1,
+      "neutralMae": 1.466
+    },
+    "民雄鄉 / 3": {
+      "months": 118,
+      "lit": 118,
+      "pairs": 115,
+      "exact": 41,
+      "withinOne": 84,
+      "absoluteError": 113,
+      "neutralError": 140,
+      "levels": [
+        {
+          "n": 21,
+          "meanFuture": 64.056
+        },
+        {
+          "n": 23,
+          "meanFuture": 80.417
+        },
+        {
+          "n": 27,
+          "meanFuture": 117.48
+        },
+        {
+          "n": 14,
+          "meanFuture": 112.137
+        },
+        {
+          "n": 30,
+          "meanFuture": 134.728
+        }
+      ],
+      "four": {
+        "pairs": 10,
+        "heatError": 9,
+        "compositeError": 12,
+        "heatMae": 0.9,
+        "compositeMae": 1.2
+      },
+      "mae": 0.983,
+      "neutralMae": 1.217
+    },
+    "民雄鄉 / 6": {
+      "months": 118,
+      "lit": 118,
+      "pairs": 115,
+      "exact": 47,
+      "withinOne": 84,
+      "absoluteError": 110,
+      "neutralError": 140,
+      "levels": [
+        {
+          "n": 24,
+          "meanFuture": 68.895
+        },
+        {
+          "n": 17,
+          "meanFuture": 89.042
+        },
+        {
+          "n": 29,
+          "meanFuture": 104.458
+        },
+        {
+          "n": 19,
+          "meanFuture": 126.758
+        },
+        {
+          "n": 26,
+          "meanFuture": 129.755
+        }
+      ],
+      "four": {
+        "pairs": 30,
+        "heatError": 36,
+        "compositeError": 41,
+        "heatMae": 1.2,
+        "compositeMae": 1.367
+      },
+      "mae": 0.957,
+      "neutralMae": 1.217
+    }
+  }
+}

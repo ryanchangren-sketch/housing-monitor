@@ -57,6 +57,8 @@ jobs:
           python3 verify.py
           node --check public/dashboard.js
           node --test tests/metrics.test.cjs
+      - name: Replay ten years and rebuild the public report
+        run: node backtest.cjs --write > /dev/null
       - name: Version dashboard assets for Pages caches
         run: |
           sed -i -E "s@(src|href)=\"(dashboard\.css|dashboard\.js|metrics\.js)\"@\1=\"\2?v=${GITHUB_SHA}\"@g" public/index.html

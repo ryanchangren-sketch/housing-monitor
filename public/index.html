@@ -37,7 +37,7 @@
           <select id="kind" disabled>
             <option>全部住宅</option>
             <optgroup label="交易類別">
-              <option>預售屋</option><option>新成屋</option><option>中古／其他成屋</option>
+              <option>預售屋</option><option>成屋合計</option><option>新成屋</option><option>中古／其他成屋</option>
             </optgroup>
             <optgroup label="建物型態">
               <option>住宅大樓</option><option>華廈</option><option>公寓</option><option>透天厝</option><option>套房</option>
@@ -60,6 +60,35 @@
     </div>
 
     <div id="dashboard" aria-busy="true">
+      <section class="panel overview" aria-label="成交景氣燈號">
+        <div class="panel-head">
+          <div><h2 id="area-title"></h2><small id="span-label"></small></div>
+          <div class="segment" role="group" aria-label="燈號與嘉南比較期間">
+            <button data-size="3" aria-pressed="true">近 3 個月</button>
+            <button data-size="6" aria-pressed="false">近 6 個月</button>
+          </div>
+        </div>
+        <div class="overview-body">
+          <div class="heat">
+            <div id="headline" aria-live="polite"></div>
+            <div id="spectrum"></div>
+            <div id="meaning"></div>
+          </div>
+          <div class="stats">
+            <div>成交量常態比<strong id="ratio"></strong><small id="base"></small></div>
+            <div>期間成交<strong id="count"></strong><small id="versus"></small></div>
+            <div>成交量年增<strong id="volume-rate"></strong></div>
+            <div>單價年增<strong id="price-rate"></strong></div>
+          </div>
+          <div class="matrix">
+            <div>量價四象限 <strong id="state"></strong></div>
+            <div id="quadrants"><span>量縮價漲</span><span>量增價漲</span><span>量縮價跌</span><span>量增價跌</span></div>
+          </div>
+        </div>
+        <div id="mix"></div>
+        <p id="interpretation"></p>
+      </section>
+      <h2 id="monthly"></h2>
       <section id="kpis" aria-label="當月統計" aria-live="polite"></section>
 
       <div class="panels">
@@ -67,7 +96,7 @@
           <div class="panel-head">
             <h2 id="trend-heading">成交趨勢</h2>
             <select id="range" aria-label="歷史期間">
-              <option value="60">近 5 年</option><option value="36">近 3 年</option>
+              <option value="120">近 10 年</option><option value="60" selected>近 5 年</option><option value="36">近 3 年</option>
               <option value="12">近 1 年</option><option value="6">近半年</option>
             </select>
           </div>
@@ -82,26 +111,39 @@
             <svg id="chart" role="img" tabindex="0" aria-label="逐月成交趨勢，使用左右方向鍵瀏覽各月數值"></svg>
             <div id="tooltip" role="status" hidden></div>
           </div>
+          <small id="band-note"></small>
         </section>
 
         <section class="panel comparison" aria-labelledby="compare-heading">
           <div class="panel-head"><h2 id="compare-heading">嘉南觀察清單</h2></div>
           <div id="comparison-period"></div>
-          <table>
+          <div class="compare-wrap"><table>
             <thead>
-              <tr><th>區域</th><th>單價中位數</th><th>成交件數</th><th>單價年增</th></tr>
+              <tr><th>區域</th><th>燈號／近半年</th><th>件數<br>年增</th><th>單價<br>年增</th><th>預售占比</th></tr>
             </thead>
             <tbody id="compare"></tbody>
-          </table>
-          <small id="compare-note">單價單位為萬元／坪。點選區域名稱可查看當地成交趨勢。</small>
+          </table></div>
+          <small id="compare-note">點選區域查看量價。色帶由左到右為近半年各月燈號。單價為萬元／坪，預售占比以當地全部住宅計算。</small>
         </section>
       </div>
     </div>
 
+    <details id="audit" class="panel">
+      <summary>歷史回測與下載</summary>
+      <div class="notes">
+        <p id="replay"></p>
+        <p id="model-choice"></p>
+        <p>以全部住宅逐月試算，比對當時燈號和接下來三個月的實際成交熱度。每差一種顏色計一級，灰燈不計。這是用本次修訂後資料回看歷史，月份間有重疊，無法重現當時尚未補登的資料，也不能用來預測房價。</p>
+        <p><a id="csv" href="backtest.csv" download>下載全台與嘉南四區逐月結果</a>　<a id="report" href="backtest.json">完整統計</a>　<a href="https://github.com/ryanchangren-sketch/housing-monitor#backtest">回測方法</a></p>
+      </div>
+    </details>
     <details id="method">
       <summary>資料來源與統計口徑</summary>
       <div class="notes">
         <p id="quality"></p>
+        <p>本站自訂燈號反映篩選後的住宅成交熱度。以所選月份為終點，近 3 或 6 個月總件數除以前三年相同期間件數的中位數。常態比低於 65% 為藍燈，達 65%、85%、115%、135% 依序為黃藍、綠、黃紅、紅燈。四段期間各需每月有揭露且各滿 30 件，揭露未完整或樣本不足時顯示灰燈。</p>
+        <p>趨勢箭頭看期間成交量年增，達 +5% 為回溫，低至 −5% 為降溫，其餘為持平。量價象限按成交量和每坪單價中位數的年增正負判定，顯示至小數一位為零時列為持平。兩期各月均須有資料且各期至少 30 件。期間單價由所有個案合併後取中位數。成屋合計包含新成屋及中古／其他成屋。</p>
+        <p>2021 年 7 月起<a href="https://lvr.land.moi.gov.tw/R11/jsp/qa.jsp">預售申報制度變更</a>。跨制度比較及各年主要用途、備註填寫差異均會影響樣本。燈號僅代表本頁篩選後的揭露案件，不等同全市場移轉量。</p>
         <p id="district-note"></p>
         <p>本頁採自訂住宅篩選。用途限住家用、住宅、住商用及住工用，型態限住宅大樓、華廈、公寓、透天厝及套房。排除解約、備註非空、用途不明及缺少有效價格或面積的案件。</p>
         <p>依交易月份統計符合篩選條件的揭露案件，每筆案件計一次。新成屋指交易年與完工年相差 0 至 2 年的成屋，屋齡未知歸入中古／其他成屋。全部住宅合併預售與成屋，建物型態為另一種分組方式。</p>

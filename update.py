@@ -20,6 +20,9 @@ import zipfile
 
 from district_lookup import lookup
 
+VISIBLE = 120
+# Three previous years, six-month windows and five preceding monthly indicators.
+HISTORY = VISIBLE + 36 + 5 + 5
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "public" / "data"
 CACHE = ROOT / ".cache" / "official"
@@ -71,7 +74,7 @@ def get_zip(key, url, refresh=False):
         print(f"下載官方壓縮檔 {key}", flush=True)
         blob = fetch(url)
         with zipfile.ZipFile(io.BytesIO(blob)) as archive:
-            if archive.testzip() or "build_time.xml" not in archive.namelist():
+            if archive.testzip() or "manifest.csv" not in archive.namelist():
                 raise ValueError(f"壓縮檔驗證失敗：{key}")
         with tempfile.NamedTemporaryFile(dir=CACHE, delete=False) as tmp:
             tmp.write(blob)
@@ -79,33 +82,40 @@ def get_zip(key, url, refresh=False):
     return path
 
 
-def source_period(path):
-    with zipfile.ZipFile(path) as z:
-        text = z.read("build_time.xml").decode("utf-8-sig")
+def parse_period(text, label, legacy=False):
     dates = [dt.date(int(y) + 1911, int(m), int(d))
              for y, m, d in re.findall(r"(\d{3})年(\d{1,2})月(\d{1,2})", text)]
+    if legacy and len(dates) == 4 and "預售" in text:
+        return tuple(dates)
     if len(dates) != 6:
-        raise ValueError(f"無法驗證發布涵蓋期間：{path.name}")
+        raise ValueError(f"無法驗證發布涵蓋期間：{label}")
     return dates[0], dates[1], dates[4], dates[5]
+
+
+def source_period(path, listed=None):
+    with zipfile.ZipFile(path) as z:
+        if "build_time.xml" not in z.namelist() and listed and path.stem < "107S1":
+            # Older releases publish the reporting period only in the official index.
+            return parse_period(listed, path.name, legacy=True)
+        return parse_period(z.read("build_time.xml").decode("utf-8-sig"), path.name)
 
 
 def official_sources(refresh):
     index = fetch(INDEX).decode("utf-8-sig")
-    seasons = sorted(set(re.findall(r"m\.set\('(\d{3}S[1-4])'", index)))
+    seasons = dict(re.findall(r"m\.set\('(\d{3}S[1-4])','([^']+)'", index))
     days = sorted(set(re.findall(r"downloadLast\('(\d{8})'\)", index)))
     current = get_zip("current", CURRENT, True)
     with zipfile.ZipFile(current) as z:
         release = dt.date(*z.getinfo("build_time.xml").date_time[:3])
     end = source_period(current)[1].isoformat()[:7]
-    # One more year than the visible range supplies baseline values for YoY.
-    first = shift(end, -71)
-    year, month = map(int, first.split("-"))
-    start = f"{year-1911}S{(month-1)//3+1}"
-    if start not in seasons:
-        raise ValueError("歷史季檔清單不完整，保留上次成功資料")
+    first = shift(end, 1 - HISTORY)
+    # Early quarter labels do not align with calendar quarters.
     sources = []
-    for key in seasons:
-        if key < start:
+    for key, description in sorted(seasons.items()):
+        if key < "102S1":
+            continue
+        dates = parse_period(description, key, legacy=key < "107S1")
+        if max(dates[1], dates[3]).isoformat()[:7] < first:
             continue
         url = BASE + f"DownloadSeason?fileName=lvr_landcsv.zip&season={key}&type=zip"
         sources.append((key, url, get_zip(key, url, refresh)))
@@ -114,13 +124,17 @@ def official_sources(refresh):
         sources.append((key, url, get_zip(key, url, refresh)))
     sources.append((release.strftime("%Y%m%d"), CURRENT, current))
     previous = None
+    checked = []
     for key, url, path in sources:
-        period = source_period(path)
+        period = source_period(path, seasons.get(key))
+        if not previous and max(period[0], period[2]).isoformat() > first + "-01":
+            raise ValueError("歷史季檔清單不完整")
+        checked.append((key, url, path, period))
         if previous and (period[0] != previous[1] + dt.timedelta(days=1)
                          or period[2] != previous[3] + dt.timedelta(days=1)):
             raise ValueError(f"官方買賣或預售發布期間不連續：{key}，稍後重試")
         previous = period
-    return sources, release
+    return checked, release
 
 
 def number(text):
@@ -183,8 +197,7 @@ def init(db):
     """)
 
 
-def ingest(db, path, tag, url):
-    period = source_period(path)
+def ingest(db, path, tag, url, period):
     scanned = accepted = invalid = 0
     with zipfile.ZipFile(path) as archive:
         main = {Path(n).name.lower(): n for n in archive.namelist() if MAIN.fullmatch(Path(n).name.lower())}
@@ -207,6 +220,8 @@ def ingest(db, path, tag, url):
             text = re.sub(r',"(棟[03]號)(?=\r?$)', r',\1', text.replace("\x00", ""), flags=re.M)
             rows = csv.reader(io.StringIO(text, newline=""))
             header = next(rows)
+            if header[24] == "車位移轉總面積(平方公尺)":
+                header[24] = FIELDS[24]
             if any(header[i] != field for i, field in FIELDS.items()):
                 raise ValueError(f"{name} 主檔欄位已變動")
             has_cancel = "解約情形" in header
@@ -268,17 +283,18 @@ def export(db, target, official=True):
     if not latest:
         raise ValueError("找不到涵蓋期間內的可用交易")
     release = db.execute("SELECT value FROM settings WHERE name='release'").fetchone()
-    months = [shift(latest, i) for i in range(-59, 1)]
+    months = [shift(latest, i) for i in range(1 - VISIBLE, 1)]
     first = months[0]
-    start_prior = shift(first, -12)
+    start_prior = shift(latest, 1 - HISTORY)
     result = collections.defaultdict(lambda: collections.defaultdict(list))
     unassigned = collections.Counter()
     inferred = collections.Counter()
     records = 0
     markets = collections.Counter()
-    # Limit memory to one month of observations. National and city medians are
+    # Keep the last six months of unit prices for pooled medians. National and city medians are
     # always computed from individual transactions rather than district medians.
-    for offset in range(-71, 1):
+    history = collections.deque(maxlen=6)
+    for offset in range(1 - HISTORY, 1):
         month = shift(latest, offset)
         groups = collections.defaultdict(lambda: ([], []))
         query = "SELECT city,district,market,kind,unit,total,district_method FROM tx WHERE month=?"
@@ -293,17 +309,28 @@ def export(db, target, official=True):
             for region, area in (("全台灣", "全區"), (city, "全區"), (city, district)):
                 if not area:
                     continue
-                for category in ("全部住宅", market, kind):
+                categories = ["全部住宅", market, kind]
+                if market != "預售屋":
+                    categories.append("成屋合計")
+                for category in categories:
                     units, totals = groups[region, area, category]
                     units.append(unit)
                     totals.append(total)
-        for (city, area, category), (units, totals) in groups.items():
-            result[city][area + "|" + category].append(
-                [month, len(units), statistics.median(units), statistics.median(totals)])
+        history.append({key: pair[0] for key, pair in groups.items()})
+        for key, (units, totals) in groups.items():
+            city, area, category = key
+            row = [month, len(units), statistics.median(units), statistics.median(totals)]
+            for size in (3, 6):
+                parts = [entry.get(key) for entry in list(history)[-size:]]
+                price = None
+                if len(parts) == size and all(parts) and sum(map(len, parts)) >= 30:
+                    price = statistics.median(value for part in parts for value in part)
+                row.append(price)
+            result[city][area + "|" + category].append(row)
     if not records or set(CITIES.values()) != set(DISTRICTS) or sum(map(len, DISTRICTS.values())) != 368:
         raise ValueError("資料或行政區字典不完整")
     national = result["全台灣"]["全區|全部住宅"]
-    if official and (len(national) != 72 or national[0][0] != start_prior or len(result) != 23):
+    if official and (len(national) != HISTORY or national[0][0] != start_prior or len(result) != 23):
         raise ValueError("交易月份或縣市有缺漏，保留上次成功資料")
     if sum(r[1] for r in national if r[0] >= first) != records:
         raise ValueError("全台月成交量加總錯誤")
@@ -344,7 +371,7 @@ def build(args, folder):
             sources = []
             for path in args.zip:
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()
-                sources.append((digest[:16], "手動匯入", path))
+                sources.append((digest[:16], "手動匯入", path, source_period(path)))
             sources.sort(key=lambda entry: source_period(entry[2])[0])
             db.execute("DELETE FROM settings")
         elif args.export_only:
@@ -352,8 +379,8 @@ def build(args, folder):
         else:
             sources, release = official_sources(args.history)
             db.execute("INSERT INTO settings VALUES('release', ?)", (release.isoformat(),))
-        for tag, url, path in sources:
-            ingest(db, path, tag, url)
+        for tag, url, path, period in sources:
+            ingest(db, path, tag, url, period)
         db.execute("CREATE INDEX IF NOT EXISTS by_month ON tx(month)")
         db.commit()
         official = db.execute("SELECT 1 FROM settings WHERE name='release'").fetchone() is not None
@@ -375,7 +402,7 @@ def build(args, folder):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="更新內政部實價登錄近五年住宅統計")
+    parser = argparse.ArgumentParser(description="更新內政部實價登錄近十年住宅統計")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--history", action="store_true", help="重新下載所有官方季檔與前期檔")
     mode.add_argument("--zip", nargs="+", type=Path, help="匯入手動下載的官方 ZIP")

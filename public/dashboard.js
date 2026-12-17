@@ -107,38 +107,146 @@ function renderKpis(current, prior) {
   }));
 }
 
+let size = 3;
+let report;
+const periodLabel = month => shiftMonth(month, 1 - size) + ' 至 ' + month;
+const percentage = n => Number.isFinite(n) ? fmt(n, 1) + '%' : '—';
+const lightName = s => lights[s.level][0] + ' · ' + lights[s.level][1];
+
+function badge(s, compact = false) {
+  const [name, label, color] = lights[s.level];
+  const node = element('span', compact ? label : name + '　' + label, 'badge');
+  node.style.setProperty('--tone', color);
+  node.title = s.reason || lightName(s);
+  return node;
+}
+
+function marketMix(data, district, month) {
+  const view = kind => volumeIn(series(data, district, kind), month, size);
+  const all = view('全部住宅');
+  const pre = view('預售屋');
+  return month < meta.partialFrom && all && pre ? percentage(100 * pre / all) : '—';
+}
+
+function renderSignal(data, district, area, month, kind, s) {
+  $('area-title').textContent = area + '  ·  ' + kind;
+  $('span-label').textContent = periodLabel(month) + '　成交景氣燈號';
+  $('monthly').textContent = month + '　單月統計';
+  $('headline').replaceChildren(badge(s), element('span', s.trend, 'arrow'));
+  $('spectrum').replaceChildren(...lights.slice(0,5).map(([,label,color],i) => {
+    const marker = element('span', label);
+    marker.style.setProperty('--tone',color);
+    if (s.level === i) marker.className = 'active';
+    return marker;
+  }));
+  $('meaning').textContent = s.reason || '前三年同期各 ' + s.past.map(n=>fmt(n)).join('、') + ' 件';
+  $('ratio').textContent = percentage(s.ratio);
+  $('base').textContent = s.normal ? '常態 ' + fmt(s.normal) + ' 件' : '常態未判定';
+  $('count').textContent = s.count ? fmt(s.count) + ' 件' : '—';
+  $('versus').textContent = s.past[0] ? '去年同期 ' + fmt(s.past[0]) + ' 件' : '去年同期缺月';
+  for (const [id, value] of [['volume-rate',s.volume],['price-rate',s.price]]) {
+    $(id).textContent = percent(value);
+    $(id).className = direction(value);
+  }
+  $('state').textContent = s.state;
+  for (const item of $('quadrants').children) item.classList.toggle('active', item.textContent === s.state);
+  const mix = marketMix(data, district, month);
+  const details = ['期間單價中位數 ' + (s.unit ? fmt(s.unit,2) + ' 萬／坪' : '—'),
+    '當地全部住宅預售占比 ' + mix];
+  if (kind === '全部住宅') {
+    const existing = signal(series(data,district,'成屋合計'),month,size,meta.partialFrom);
+    details.push('成屋單價年增 ' + percent(existing.price));
+  }
+  if (s.reason && size === 3 && month < meta.partialFrom) details.push('可切換近 6 個月查看');
+  const changes = s.volume === null ? '' : s.volume >= 5 ? '成交量較去年同期增加' :
+    s.volume <= -5 ? '成交量較去年同期減少' : '成交量與去年同期接近';
+  const relative = ['明顯低於','低於','接近','高於','明顯高於'][s.level];
+  const priorMix = marketMix(data, district, lastYear(month));
+  if (mix !== '—' && priorMix !== '—') details[1] = '全部住宅預售占比 ' + priorMix + ' → ' + mix + '（去年同期至本期）';
+  $('interpretation').textContent = s.reason
+    ? '本期暫不判燈。四個比較期間每月皆需有揭露，且每期至少 30 件。'
+    : changes + '，本期成交量' + relative + '過去三年同期的中位數。';
+  $('mix').replaceChildren(...details.map(t => element('span',t)));
+  $('band-note').textContent = '底部色帶為各月的近 ' + size + ' 個月燈號。移動指標或使用方向鍵查看。';
+}
+
 function renderComparison(datasets, month, kind, city, district) {
-  $('comparison-period').textContent = month + '　·　' + kind;
+  $('comparison-period').textContent = periodLabel(month) + '　·　' + kind;
   $('compare').replaceChildren(...presets.slice(1).map(([region, area, label]) => {
-    const row = document.createElement('tr');
-    const name = document.createElement('td');
+    const row = element('tr');
     const link = regionButton([region, area, label]);
     if (region === city && area === district) link.setAttribute('aria-current', 'true');
+    const name = element('td');
     name.append(link);
     row.append(name);
     const data = datasets.get(region);
     if (!data) {
       const message = element('td', '資料讀取失敗');
-      message.colSpan = 3;
+      message.colSpan = 4;
       row.append(message);
       return row;
     }
     const records = series(data, area, kind);
-    const current = records.get(month);
-    const growth = change(current, records.get(lastYear(month)));
-    row.append(element('td', fmt(current?.[2], 2)), element('td', fmt(current?.[1])),
-      element('td', percent(growth), direction(growth)));
+    const history = element('div',undefined,'mini');
+    const captions = [];
+    for (let i = -5; i <= 0; i++) {
+      const m = shiftMonth(month,i);
+      const item = signal(records,m,size,meta.partialFrom);
+      const bar = element('i');
+      bar.style.backgroundColor = lights[item.level][2];
+      bar.title = m + ' ' + (item.reason || lightName(item));
+      captions.push(bar.title);
+      history.append(bar);
+    }
+    history.setAttribute('role','img');
+    history.setAttribute('aria-label', captions.join('，'));
+    const s = signal(records,month,size,meta.partialFrom);
+    const lamp = element('td');
+    lamp.append(badge(s,true),history);
+    row.append(lamp);
+    for (const [value,rate] of [[fmt(s.count),s.volume],[fmt(s.unit,2),s.price]]) {
+      const cell = element('td',value);
+      cell.append(element('small',percent(rate),direction(rate)));
+      row.append(cell);
+    }
+    row.append(element('td',marketMix(data,area,month)));
     return row;
   }));
 }
 
+function showBacktest() {
+  if (!report) return;
+  const g = report.groups['全台 / ' + size];
+  const f = g.four;
+  $('model-choice').textContent = f.pairs ? '在四項指標都可用的 ' + f.pairs +
+    ' 次比較中，成交量常態比平均相差 ' + fmt(f.heatMae,3) + ' 級，加入成交量年增、單價年增和預售量年增的加權模型相差 ' +
+    fmt(f.compositeMae,3) + ' 級。燈號採成交量常態比，量價變化另外呈現。' : '';
+  $('replay').textContent = report.from + ' 至 ' + report.through + '，全台近 ' + size +
+    ' 個月模型共 ' + g.pairs + ' 次可比較，其中 ' + g.exact + ' 次同燈、' + g.withinOne +
+    ' 次相差不超過一級。平均相差 ' + fmt(g.mae,2) + ' 級，固定使用綠燈則相差 ' +
+    fmt(g.neutralMae,2) + ' 級。';
+}
+
+for (const b of document.querySelectorAll('[data-size]')) {
+  b.onclick = () => {
+    size = Number(b.dataset.size);
+    for (const item of b.parentElement.children) item.setAttribute('aria-pressed', String(b === item));
+    showBacktest();
+    if (meta) render();
+  };
+}
+
 function showWarnings(city, district, current, month) {
   const warnings = [];
-  if (meta.coverage) warnings.push(meta.coverage);
+  const includesPre = !['新成屋', '中古／其他成屋', '成屋合計'].includes($('kind').value);
+  if (includesPre && month >= '2021-07' && shiftMonth(month, -35-size) < '2021-07') {
+    warnings.push('比較期間跨越 2021 年 7 月預售申報新制，成交結構可能改變。可切換成屋合計。');
+  }
   if (meta.partialFrom && month >= meta.partialFrom) {
+    warnings.push(meta.coverage);
     warnings.push('此月揭露尚未完整，件數及年增率仍會變動。');
     const kind = $('kind').value;
-    if (month > meta.sources.at(-1).presale_end.slice(0, 7) && !['新成屋', '中古／其他成屋'].includes(kind)) {
+    if (month > meta.sources.at(-1).presale_end.slice(0, 7) && includesPre) {
       warnings.push(kind === '預售屋' ? '本月預售屋資料尚未公布。' : '預售屋尚未公布，當月彙總僅含已揭露的成屋。');
     }
   }
@@ -178,15 +286,16 @@ async function render() {
   if (missing.length) showError('無法讀取' + missing.join('、') + '的成交資料。');
   const records = series(data.get(city) || {}, district, kind);
   const current = records.get(month);
-  // Include the comparison year so a lagged default can still show 60 months.
-  const availableMonths = [...months.slice(0, 12).map(lastYear), ...months];
+  // Include two baseline months to show a decade at the recommended month.
+  const availableMonths = [...months.slice(10, 12).map(lastYear), ...months];
   const end = availableMonths.indexOf(month);
   const windowMonths = availableMonths.slice(Math.max(0, end + 1 - Number($('range').value)), end + 1);
   $('period').textContent = windowMonths[0] + ' – ' + month;
+  renderSignal(data.get(city) || {},district,area,month,kind,signal(records,month,size,meta.partialFrom));
   renderKpis(current, records.get(lastYear(month)));
   renderComparison(data, month, kind, city, district);
   showWarnings(city, district, current, month);
-  chartRows = windowMonths.map(date => ({date, values: records.get(date)}));
+  chartRows = windowMonths.map(date => ({date, values: records.get(date), heat: signal(records,date,size,meta.partialFrom)}));
   drawChart();
   $('dashboard').setAttribute('aria-busy', 'false');
 }
@@ -200,13 +309,21 @@ async function init() {
     }
     meta = loaded;
     months = meta.months;
+    const version = '?v=' + encodeURIComponent(meta.updated);
+    $('csv').href = 'backtest.csv' + version;
+    $('report').href = 'backtest.json' + version;
+    fetch('backtest.json' + version).then(r => r.json()).then(result => {
+      if (result.release !== meta.release || result.updated !== meta.updated) throw new Error('不同批次');
+      report = result;
+      showBacktest();
+    }).catch(() => { $('replay').textContent = '本期回測摘要暫時無法讀取。'; });
     $('status').textContent = '內政部實價登錄　·　' + (meta.release ? meta.release + ' 發布' : '資料至 ' + meta.latest);
     $('quality').textContent = months[0] + ' 至 ' + months.at(-1) + '，全台共 ' + fmt(meta.records)
       + ' 筆符合條件的案件。' + (meta.coverage || '') + '為降低補登影響，預設顯示 ' + meta.recommendedMonth
       + '。趨勢圖可回溯至去年同期比較所用的基準月份。';
     const missing = Object.entries(meta.unassigned).map(([city, n]) => city + ' ' + fmt(n) + ' 件');
     $('district-note').textContent = '行政區優先採官方欄位或門牌所列區名。嘉義市與新竹市另以戶政司歷年路名比對，僅在路名對應單一區時推定歸屬。'
-      + (missing.length ? '無法確認的案件僅計入縣市及全台，五年內共計' + missing.join('、') + '。' : '');
+      + (missing.length ? '無法確認的案件僅計入縣市及全台，十年內共計' + missing.join('、') + '。' : '');
     selectOptions('city', cities);
     selectOptions('month', [...months].reverse());
     $('month').value = months.includes(meta.recommendedMonth) ? meta.recommendedMonth : months.at(-1);
@@ -271,7 +388,7 @@ function drawChart() {
   const volume = rows.map(r => r.values[1]);
   const prices = rows.map(r => r.values[2]);
   const left = volumeOn && Math.max(...volume) >= 1000 ? 49 : 39;
-  const bottom = height - 29;
+  const bottom = height - 48;
   const band = (width - left - 9) / chartRows.length;
   const x = i => left + band * (i + .5);
   const priceBase = volumeOn ? Math.round(bottom * .62) : bottom;
@@ -324,6 +441,11 @@ function drawChart() {
       }
     });
   }
+  label(left - 9, bottom + 16, '燈號', 'end');
+  chartRows.forEach(({heat}, i) => {
+    svgNode('rect', {x: left + band * i, y: bottom + 7, width: Math.max(1,band - Math.min(1,band/6)),
+      height: 11, rx: Math.min(band/5,1.5), fill: lights[heat.level][2], class: 'strip'});
+  });
   const last = chartRows.length - 1;
   const labelCount = Math.min(last + 1, Math.max(2, Math.floor((width - left) / 75)));
   for (let j = 0; j < labelCount; j++) {
@@ -333,12 +455,13 @@ function drawChart() {
   const marker = svgNode('line', {y1: 8, y2: bottom, class: 'marker', visibility: 'hidden'});
   const hover = index => {
     selectedIndex = Math.max(0, Math.min(last, index));
-    const {date, values} = chartRows[selectedIndex];
+    const {date, values, heat} = chartRows[selectedIndex];
     const position = x(selectedIndex);
     marker.setAttribute('visibility', 'visible');
     marker.setAttribute('x1', position);
     marker.setAttribute('x2', position);
-    const lines = [date];
+    const lines = [date, heat.reason || lightName(heat) + '　' + heat.trend];
+    if (heat.ratio !== null) lines.push('常態比　' + percentage(heat.ratio));
     if (!values) lines.push('無可用資料');
     if (values && priceOn) lines.push('單價　' + fmt(values[2], 2) + ' 萬元／坪');
     if (values && volumeOn) lines.push('成交　' + fmt(values[1]) + ' 件');
