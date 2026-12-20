@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="dashboard.css">
   <script src="metrics.js" defer></script>
   <script src="atlas.js" defer></script>
+  <script src="finance.js" defer></script>
   <script src="dashboard.js" defer></script>
 </head>
 <body>
@@ -135,6 +136,12 @@
             <small id="rank-note"></small>
           </div>
         </div>
+      </section>
+      <section class="panel finance" id="finance" aria-labelledby="finance-heading">
+        <div class="panel-head"><div><h2 id="finance-heading">資金與住宅供給</h2><small id="finance-period"></small></div></div>
+        <p id="finance-status" role="status">正在讀取官方統計…</p>
+        <div id="finance-cards" class="finance-cards"></div>
+        <p class="finance-note">五大銀行購屋貸款為全國月資料。建照、使照與待售新成屋為季度資料，各指標顯示所選月份以前最近一期，空缺保持空白。縣市住宅執照採住宅類（H2）宅數，行政區由內政部按比例分配。<a href="https://data.gov.tw/dataset/6551">央行資料</a> · <a href="https://pip.moi.gov.tw/Publicize/Info/E5010">執照口徑</a> · <a href="https://pip.moi.gov.tw/Publicize/Info/E1040">待售統計</a></p>
       </section>
       <h2 id="monthly"></h2>
       <section id="kpis" aria-label="當月統計" aria-live="polite"></section>

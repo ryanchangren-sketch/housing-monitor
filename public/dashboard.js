@@ -270,6 +270,7 @@ function showError(text) {
 }
 
 const atlas = createAtlas();
+const finance = createFinance();
 
 async function render() {
   const token = ++sequence;
@@ -279,6 +280,7 @@ async function render() {
   const kind = $('kind').value;
   $('dashboard').setAttribute('aria-busy', 'true');
   atlas.render({city,district,month,kind,size,token});
+  finance.render({city,district,month,token});
   const area = district === '全區' ? city : city + district;
   $('warning').textContent = '正在讀取' + area + ' ' + month + ' 的成交資料…';
   $('warning').hidden = false;
