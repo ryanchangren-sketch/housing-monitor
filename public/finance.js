@@ -35,7 +35,7 @@ function createFinance() {
         ['使用執照住宅宅數', uv == null ? '—' : fmt(uv)+' 宅', up ? up + (uv == null ? ' · 區域未公布' : '') : '無資料'],
         ['待售新成屋', unsold == null ? '—' : fmt(unsold)+' 宅', unsold == null ? '所選期間或區域無資料' : data.unsold.period]
       ];
-      $('finance-period').textContent = (district === '全區' ? city : city + district) + ' · 截至 ' + month;
+      $('finance-period').textContent = (district === '全區' ? city : city + district) + ' · 截至 ' + month + ' · 資料取得 ' + data.updated.slice(0,10);
       $('finance-cards').replaceChildren(...cards.map(([name,value,period])=>{
         const card = element('div',undefined,'finance-card');
         card.append(element('h3',name),element('strong',value),element('small',period));return card;
