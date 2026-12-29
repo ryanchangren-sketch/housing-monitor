@@ -9,6 +9,7 @@
   <script src="metrics.js" defer></script>
   <script src="atlas.js" defer></script>
   <script src="finance.js" defer></script>
+  <script src="monthly-report.js" defer></script>
   <script src="dashboard.js" defer></script>
 </head>
 <body>
@@ -90,6 +91,13 @@
         </div>
         <div id="mix"></div>
         <p id="interpretation"></p>
+      </section>
+      <section class="panel monthly-report" aria-labelledby="monthly-report-heading">
+        <div class="panel-head"><div><h2 id="monthly-report-heading">房市月報與燈號提示</h2><small id="monthly-report-period"></small></div>
+          <button id="download-report" type="button">下載文字月報</button></div>
+        <p id="monthly-event" role="status"></p>
+        <div id="monthly-report-content"></div>
+        <p class="monthly-note">依本次發布資料回算，歷史數值可能因補登或修正變動。燈號變化表示成交熱度分級改變，不代表房價走勢。</p>
       </section>
       <section class="panel atlas" id="atlas" aria-labelledby="map-heading" aria-busy="true">
         <div class="panel-head">

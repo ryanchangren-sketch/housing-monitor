@@ -354,3 +354,15 @@ th { padding-block:5px; }
 .finance-card small,.finance-note,#finance-period,#finance-status { color:var(--muted);font-size:12px; }
 .finance-note { margin-top:12px;line-height:1.6; }
 @media(max-width:880px) { .finance-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.monthly-report { margin-top:16px; }
+.monthly-report small,.monthly-note { color:var(--muted);font-size:12px; }
+#download-report { border:1px solid #42647a;border-radius:7px;padding:7px 11px;font-size:13px;color:var(--mint); }
+#monthly-event { margin:14px 0 10px;padding:10px 12px;border-left:3px solid var(--mint);background:#192e3d;border-radius:4px; }
+#monthly-event[data-type=change] { border-color:var(--gold);background:#332c27;color:#f5d39a; }
+#monthly-event[data-type=unavailable] { border-color:var(--muted);background:#202b3a;color:var(--muted); }
+#monthly-report-content { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px; }
+#monthly-report-content div { padding:10px;background:#17263a;border-radius:7px; }
+#monthly-report-content span { display:block;color:var(--muted);font-size:12px; }
+#monthly-report-content strong { display:block;font-size:16px;margin-top:4px; }
+.monthly-note { margin-top:10px;line-height:1.6; }
+@media(max-width:650px) { #monthly-report-content { grid-template-columns:repeat(2,minmax(0,1fr)); } }

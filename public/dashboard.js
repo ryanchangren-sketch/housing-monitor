@@ -214,6 +214,41 @@ function renderComparison(datasets, month, kind, city, district) {
   }));
 }
 
+let monthlyText = '';
+function renderMonthlyReport(records, area, month, kind) {
+  const {current, previous, event} = buildMonthlyReport(records, month, size, meta.partialFrom);
+  $('monthly-report-period').textContent = area + ' · ' + kind + ' · ' + periodLabel(month) + '（近 ' + size + ' 個月）';
+  $('monthly-event').textContent = event.text;
+  $('monthly-event').dataset.type = event.type;
+  const items = [
+    ['本期燈號', current.reason ? '灰燈 · ' + current.reason : lightName(current)],
+    ['上期燈號', previous.reason ? '灰燈 · ' + previous.reason : lightName(previous)],
+    ['成交件數', current.count === null ? '—' : fmt(current.count) + ' 件'],
+    ['成交量常態比', percentage(current.ratio)],
+    ['成交量年增', percent(current.volume)],
+    ['期間單價年增', percent(current.price)],
+    ['量價狀態', current.state]
+  ];
+  $('monthly-report-content').replaceChildren(...items.map(([label,value]) => {
+    const item = element('div');
+    item.append(element('span',label),element('strong',value));
+    return item;
+  }));
+  monthlyText = [area + '房市月報', '住宅分類：' + kind, '統計期間：' + periodLabel(month),
+    '燈號比較：' + event.text, ...items.map(([label,value]) => label + '：' + value),
+    '官方資料發布日：' + meta.release, '來源：https://plvr.land.moi.gov.tw/DownloadOpenData',
+    '注意：依本次發布資料回算，歷史數值可能因補登或修正變動。燈號反映成交熱度，並非房價預測。'].join('\n');
+}
+$('download-report').onclick = () => {
+  const blob = new Blob(['\ufeff'+monthlyText],{type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '房市月報-' + $('month').value + '.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+
 function showBacktest() {
   if (!report) return;
   const g = report.groups['全台 / ' + size];
@@ -303,6 +338,7 @@ async function render() {
   const windowMonths = availableMonths.slice(Math.max(0, end + 1 - Number($('range').value)), end + 1);
   $('period').textContent = windowMonths[0] + ' – ' + month;
   renderSignal(data.get(city) || {},district,area,month,kind,signal(records,month,size,meta.partialFrom));
+  renderMonthlyReport(records, area, month, kind);
   renderKpis(current, records.get(lastYear(month)));
   renderComparison(data, month, kind, city, district);
   showWarnings(city, district, current, month);
