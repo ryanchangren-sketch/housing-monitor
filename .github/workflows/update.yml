@@ -53,10 +53,7 @@ jobs:
             python3 update.py
           fi
       - name: Refresh finance and supply statistics
-        run: |
-          if ! python3 scripts/finance_supply.py; then
-            echo "::warning::資金及供給官方來源暫時無法更新，使用儲存庫中已驗證的快照"
-          fi
+        run: python3 scripts/finance_supply.py
       - name: Verify published statistics
         run: |
           python3 verify.py
@@ -65,6 +62,7 @@ jobs:
           node --check public/finance.js
           node --check public/monthly-report.js
           node --test tests/*.test.cjs
+          python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Replay ten years and rebuild the public report
         run: node backtest.cjs --write > /dev/null
       - name: Version dashboard assets for Pages caches
@@ -77,6 +75,7 @@ jobs:
           path: public
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

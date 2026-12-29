@@ -350,6 +350,7 @@ th { padding-block:5px; }
 .finance-cards { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px; }
 .finance-card { background:#17263a;border:1px solid var(--edge);border-radius:9px;padding:13px; }
 .finance-card h3 { color:var(--muted);font-size:13px;font-weight:500;margin:0; }
+.finance-card small { display:block; }
 .finance-card strong { display:block;font-size:20px;margin:8px 0; }
 .finance-card small,.finance-note,#finance-period,#finance-status { color:var(--muted);font-size:12px; }
 .finance-note { margin-top:12px;line-height:1.6; }
