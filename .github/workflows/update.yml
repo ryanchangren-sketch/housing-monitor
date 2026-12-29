@@ -1,23 +1,90 @@
 name: Refresh housing data
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      history:
+        description: 重新下載全部官方歷史檔
+        type: boolean
+        default: false
+  schedule:
+    # 每月 2、12、22 日台北時間 07:30
+    - cron: '30 23 1,11,21 * *'
+
 permissions:
   contents: read
+concurrency:
+  group: housing-pages
+  cancel-in-progress: false
+
 jobs:
-  diagnostics:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    permissions:
+      contents: read
+      pages: read
+    timeout-minutes: 40
+    env:
+      # Use the verified snapshot when the main branch is first created.
+      REFRESH: ${{ github.event_name != 'push' || !github.event.created }}
     steps:
-      - name: Inspect official endpoints
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Cache public MOI archives
+        if: env.REFRESH == 'true'
+        uses: actions/cache@v6
+        with:
+          path: .cache/official/*.zip
+          key: moi-zips-v1-${{ github.run_id }}
+          restore-keys: moi-zips-v1-
+      - name: Download and rebuild from official releases
+        if: env.REFRESH == 'true'
+        env:
+          FORCE_HISTORY: ${{ inputs.history }}
         run: |
-          python3 - <<'PY'
-          import urllib.request
-          for url in ['https://pip.moi.gov.tw/Publicize/Info/E3030','https://pip.moi.gov.tw/Publicize/Info/E1040','https://www.cbc.gov.tw/public/data/OpenData/%E7%B6%93%E7%A0%94%E8%99%95/EH45M01.csv']:
-              for agent in ['TaiwanHousingMonitor/1.0','Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36']:
-                  try:
-                      req=urllib.request.Request(url,headers={'User-Agent':agent})
-                      with urllib.request.urlopen(req,timeout=25) as r:
-                          raw=r.read(1500).decode('utf-8','replace')
-                          print('URL',url,'agent',agent[:12],'status',r.status,'type',r.headers.get('Content-Type'),'final',r.url,'body',repr(raw[:400]),flush=True)
-                  except Exception as e: print('ERROR',url,repr(e),flush=True)
-          PY
+          if [[ "$FORCE_HISTORY" == true || "$(TZ=Asia/Taipei date +%d)" == 02 ]]; then
+            python3 update.py --history
+          else
+            python3 update.py
+          fi
+      - name: Refresh finance and supply statistics
+        run: python3 scripts/finance_supply.py
+      - name: Verify published statistics
+        run: |
+          python3 verify.py
+          node --check public/dashboard.js
+          node --check public/atlas.js
+          node --check public/finance.js
+          node --check public/monthly-report.js
+          node --test tests/*.test.cjs
+          python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Replay ten years and rebuild the public report
+        run: node backtest.cjs --write > /dev/null
+      - name: Version dashboard assets for Pages caches
+        run: |
+          sed -i -E "s@(src|href)=\"(dashboard\.css|dashboard\.js|atlas\.js|finance\.js|monthly-report\.js|metrics\.js)\"@\1=\"\2?v=${GITHUB_SHA}\"@g" public/index.html
+          test "$(grep -cF "?v=${GITHUB_SHA}" public/index.html)" -eq 6
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified website
+        id: deployment
+        uses: actions/deploy-pages@v5
